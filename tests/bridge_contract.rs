@@ -169,6 +169,57 @@ fn reproductor_local_controles_completos() {
 }
 
 #[test]
+fn identidad_de_ventana_y_arranque_local_sin_espera() {
+    let cdp = include_str!("../src/cdp.rs");
+    let desktop = include_str!("../assets/amphion.desktop");
+    let build = include_str!("../scripts/build_deb.sh");
+    assert!(cdp.contains("--class=amphion"));
+    assert!(desktop.contains("StartupWMClass=amphion"));
+    assert!(build.contains("assets/amphion-icon.svg"));
+    assert!(!BRIDGE.contains("waitForPlayable(a"));
+    assert!(BRIDGE.contains("await a.play()"));
+    assert!(BRIDGE.contains("startSpotifyGuard();"));
+}
+
+#[test]
+fn reproductor_local_estetica_apple_music_dark() {
+    // Tema Apple Music oscuro, foco en contenido y acento coral.
+    assert!(BRIDGE.contains("APPLE MUSIC DARK"));
+    assert!(BRIDGE.contains("--lp-accent: #fa2d48"));
+    assert!(BRIDGE.contains("grid-template-columns:46px minmax(0,1fr) auto"));
+    assert!(BRIDGE.contains(".amphion-lp-track.amphion-lp-active .amphion-lp-track-name { color:#ff6175; }"));
+    assert!(BRIDGE.contains("Música local"));
+    assert!(!BRIDGE.contains("Reproductor de Música Descargada · Local"));
+}
+
+#[test]
+fn reproductor_local_no_solapa_el_streaming() {
+    // La exclusividad cubre servicio React, botón nativo y elemento <audio>.
+    assert!(BRIDGE.contains("pauseSpotifyPlayback"));
+    assert!(BRIDGE.contains("control-button-playpause"));
+    assert!(BRIDGE.contains("spotifyGuardTimer"));
+    assert!(BRIDGE.contains("startSpotifyGuard"));
+    assert!(BRIDGE.contains("stopSpotifyGuard"));
+    // Si el usuario inicia Spotify, se pausa el reproductor local.
+    assert!(BRIDGE.contains("pauseLocalIfSpotifyStarts"));
+}
+
+#[test]
+fn biblioteca_local_persistente_al_arrancar() {
+    // La carpeta se guarda y se restaura sola al abrir Amphion.
+    assert!(BRIDGE.contains("amphion_music_db"));
+    assert!(BRIDGE.contains("saveDirHandle"));
+    assert!(BRIDGE.contains("getSavedDirHandle"));
+    assert!(BRIDGE.contains("autoRestoreLibrary"));
+    assert!(BRIDGE.contains("scanSavedLibrary"));
+    assert!(BRIDGE.contains("requestPermission"));
+    assert!(BRIDGE.contains("setTimeout(() => LocalPlayer.autoRestore(), 1500)"));
+    assert!(BRIDGE.contains("addFiles(files, handle.name, { silent: true })"));
+    // Detecta descargas nuevas al enfocar la ventana o abrir el reproductor.
+    assert!(BRIDGE.contains("window.addEventListener('focus'"));
+}
+
+#[test]
 fn reproductor_local_atajo_teclado() {
     assert!(BRIDGE.contains("e.altKey"));
     assert!(BRIDGE.contains("e.key === 'l' || e.key === 'L'"));
@@ -205,6 +256,10 @@ fn reproductor_local_vista_carpetas() {
     assert!(BRIDGE.contains("buildTrackRow"));
     assert!(BRIDGE.contains("amphion-lp-folder-bar"));
     assert!(BRIDGE.contains("amphion-lp-collapse-all"));
+    assert!(BRIDGE.contains("amphion-lp-folder-choices"));
+    assert!(BRIDGE.contains("Mostrar carpetas en mosaico"));
+    assert!(BRIDGE.contains("Mostrar carpetas en lista vertical"));
+    assert!(BRIDGE.contains("aria-pressed"));
 }
 
 #[test]
@@ -220,8 +275,9 @@ fn reproductor_local_audio_funcional() {
 
 #[test]
 fn reproductor_local_arranca_al_primer_click() {
-    assert!(BRIDGE.contains("waitForPlayable"));
     assert!(BRIDGE.contains("startMediaPlayback"));
+    assert!(BRIDGE.contains("await a.play()"));
+    assert!(!BRIDGE.contains("waitForPlayable"));
     assert!(BRIDGE.contains("err.name === 'AbortError' && attempt < 2"));
     // La reproducción no puede depender de un play() único y frágil.
     assert!(!BRIDGE.contains("const playPromise = a.play();"));

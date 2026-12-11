@@ -1,4 +1,4 @@
-// Amphion Bridge v0.7.12 - Spotify Web Player Controller, Local Player & Pure Streaming Engine
+// Amphion Bridge v0.7.15 - Spotify Web Player Controller, Local Player & Pure Streaming Engine
 // Diseñado para Linux Mint Cinnamon con arquitectura de máximo rendimiento (Zero Downloads)
 
 (() => {
@@ -615,39 +615,145 @@
 
       #amphion-lp-folder-bar {
         display: none;
-        align-items: center;
-        gap: 6px;
-        padding: 8px 14px;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px 14px;
         border-bottom: 1px solid rgba(255,255,255,0.06);
         background: rgba(0,0,0,0.22);
-        overflow-x: auto;
+        overflow-y: auto;
         flex-shrink: 0;
+        max-height: 220px;
         scrollbar-width: thin;
       }
-      #amphion-lp-folder-bar::-webkit-scrollbar { height: 4px; }
-      #amphion-lp-folder-bar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 2px; }
+      #amphion-lp-folder-bar::-webkit-scrollbar { width: 5px; }
+      #amphion-lp-folder-bar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 4px; }
+      #amphion-lp-folder-choices {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+        align-content: start;
+        flex: 1;
+        min-width: 0;
+        gap: 9px;
+      }
+      #amphion-lp-folder-bar.list-view #amphion-lp-folder-choices {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+      }
+      #amphion-lp-folder-modes {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        flex-shrink: 0;
+        padding-left: 10px;
+        border-left: 1px solid rgba(255,255,255,0.08);
+      }
+      .amphion-lp-folder-mode {
+        width: 34px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        color: #9da8ad;
+        background: rgba(255,255,255,0.045);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 9px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: color 0.15s, background 0.15s, border-color 0.15s, transform 0.15s;
+      }
+      .amphion-lp-folder-mode:hover { color: #fff; background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+      .amphion-lp-folder-mode.active {
+        color: #101b15;
+        background: #1ed760;
+        border-color: #1ed760;
+        box-shadow: 0 3px 12px rgba(30,215,96,0.18);
+      }
+      .amphion-lp-folder-mode:focus-visible {
+        outline: 2px solid #9df5c4;
+        outline-offset: 2px;
+      }
       .amphion-lp-folder-chip {
+        min-width: 0;
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
         background: rgba(255,255,255,0.06);
         border: 1px solid rgba(255,255,255,0.1);
         color: #c7c7c7;
-        border-radius: 500px;
-        padding: 4px 12px;
-        font-size: 11px;
+        border-radius: 12px;
+        padding: 8px 11px;
+        text-align: left;
+        font-size: 12px;
         font-weight: 600;
         cursor: pointer;
-        white-space: nowrap;
-        flex-shrink: 0;
-        transition: background 0.15s, color 0.15s, border-color 0.15s;
+        transition: background 0.16s, color 0.16s, border-color 0.16s, transform 0.16s, box-shadow 0.16s;
       }
       .amphion-lp-folder-chip:hover {
         background: rgba(255,255,255,0.13);
         color: #fff;
+        border-color: rgba(255,255,255,0.2);
+        transform: translateY(-1px);
+      }
+      .amphion-lp-folder-icon {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        flex-shrink: 0;
+        place-items: center;
+        border-radius: 9px;
+        color: #1ed760;
+        background: linear-gradient(145deg, rgba(30,215,96,0.19), rgba(30,215,96,0.07));
+        font-size: 16px;
+      }
+      .amphion-lp-folder-chip.selected .amphion-lp-folder-icon {
+        color: #052b18;
+        background: rgba(4,75,39,0.14);
+      }
+      .amphion-lp-folder-label {
+        min-width: 0;
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 700;
+      }
+      .amphion-lp-folder-count {
+        flex-shrink: 0;
+        padding: 3px 7px;
+        color: #aeb9b3;
+        background: rgba(0,0,0,0.22);
+        border-radius: 999px;
+        font-size: 10px;
+        font-variant-numeric: tabular-nums;
+      }
+      .amphion-lp-folder-chip.selected .amphion-lp-folder-count {
+        color: #0c4829;
+        background: rgba(4,75,39,0.12);
       }
       .amphion-lp-folder-chip.selected {
-        background: #1ed760;
-        border-color: #1ed760;
-        color: #121212;
+        background: linear-gradient(135deg, #27e879, #12c86a);
+        border-color: rgba(157,245,196,0.65);
+        color: #082417;
         font-weight: 800;
+        box-shadow: 0 5px 18px rgba(30,215,96,0.16);
+      }
+      #amphion-lp-folder-bar.list-view .amphion-lp-folder-chip {
+        min-height: 40px;
+        border-radius: 9px;
+        padding: 4px 9px;
+      }
+      #amphion-lp-folder-bar.list-view .amphion-lp-folder-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+      }
+      @media (max-width: 760px) {
+        #amphion-lp-folder-bar { max-height: 180px; padding: 9px 10px; gap: 7px; }
+        #amphion-lp-folder-choices { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 7px; }
+        .amphion-lp-folder-chip { min-height: 46px; padding: 6px 8px; gap: 7px; font-size: 11px; }
+        .amphion-lp-folder-icon { width: 29px; height: 29px; }
+        #amphion-lp-folder-modes { padding-left: 7px; }
       }
 
       /* Vista por carpetas */
@@ -971,6 +1077,1005 @@
         #amphion-lp-list-header { flex-wrap: wrap; }
         #amphion-lp-search, #amphion-lp-search:focus { width: min(46vw, 260px); }
         .amphion-lp-folder-group { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 9px; }
+      }
+
+      /* ================================================================
+         REPRODUCTOR LOCAL · CONTENT FIRST DARKNESS
+         Capa final de tema: negro Spotify, superficies planas, jerarquía
+         tipográfica clara y la biblioteca como protagonista.
+         ================================================================ */
+      #amphion-local-player {
+        background: #0a0a0a;
+        backdrop-filter: none;
+        font-family: "CircularSp", "CircularSp-Arab", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #amphion-lp-header {
+        padding: 14px 20px;
+        background: #0a0a0a;
+        border-bottom: 1px solid #1a1a1a;
+      }
+      #amphion-lp-header h2 {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        color: #ffffff;
+      }
+      #amphion-lp-header h2 svg { width: 18px; height: 18px; }
+      #amphion-lp-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      #amphion-lp-folder-btn,
+      #amphion-lp-reload-btn,
+      #amphion-lp-add-label {
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 14px;
+        border-radius: 500px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      #amphion-lp-folder-btn,
+      #amphion-lp-reload-btn {
+        background: #1a1a1a;
+        border: 1px solid transparent;
+        color: #e8e8e8;
+      }
+      #amphion-lp-folder-btn:hover,
+      #amphion-lp-reload-btn:hover {
+        background: #242424;
+        border-color: #2e2e2e;
+        color: #ffffff;
+        transform: none;
+      }
+      #amphion-lp-add-label {
+        background: #1ed760;
+        border: 0;
+        color: #000000;
+        cursor: pointer;
+        transition: background 0.12s, transform 0.12s;
+      }
+      #amphion-lp-add-label:hover { background: #1fdf64; transform: scale(1.02); }
+      #amphion-lp-close {
+        width: 34px;
+        height: 34px;
+        background: #1a1a1a;
+        color: #b3b3b3;
+        font-size: 15px;
+      }
+      #amphion-lp-close:hover { background: #2a2a2a; color: #ffffff; }
+
+      #amphion-lp-body { background: #0a0a0a; }
+      #amphion-lp-sidebar {
+        width: clamp(288px, 25vw, 344px);
+        min-width: 268px;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 18px;
+        padding: 26px clamp(20px, 2.4vw, 32px) 30px;
+        background: #000000;
+        border-right: 1px solid #171717;
+        overflow-y: auto;
+      }
+      #amphion-lp-cover {
+        width: min(100%, 300px);
+        height: auto;
+        aspect-ratio: 1;
+        align-self: flex-start;
+        border: 0;
+        border-radius: 4px;
+        background: #181818;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.55);
+      }
+      #amphion-lp-cover.playing {
+        border-color: transparent;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.55);
+        animation: none;
+      }
+      #amphion-lp-info { text-align: left; }
+      #amphion-lp-title {
+        font-size: 23px;
+        line-height: 1.14;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        margin-bottom: 6px;
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      #amphion-lp-subtitle {
+        font-size: 13px;
+        font-weight: 500;
+        color: #b3b3b3;
+      }
+      #amphion-lp-folder-badge {
+        margin-top: 10px;
+        padding: 3px 8px;
+        background: #1a1a1a;
+        border: 0;
+        color: #a7a7a7;
+        font-weight: 600;
+        letter-spacing: 0;
+      }
+      #amphion-lp-progress-wrap { margin-top: 4px; }
+      #amphion-lp-progress-bar {
+        height: 4px;
+        background: #2a2a2a;
+        border-radius: 2px;
+        overflow: visible;
+      }
+      #amphion-lp-progress-bar:hover { height: 4px; }
+      #amphion-lp-progress-fill {
+        background: #ffffff;
+        border-radius: 2px;
+        box-shadow: none;
+      }
+      #amphion-lp-progress-bar:hover #amphion-lp-progress-fill { background: #1ed760; }
+      #amphion-lp-times { font-size: 11px; color: #a7a7a7; letter-spacing: 0; }
+      #amphion-lp-controls { justify-content: flex-start; gap: 12px; }
+      .amphion-lp-btn {
+        width: 32px;
+        height: 32px;
+        color: #b3b3b3;
+      }
+      .amphion-lp-btn:hover {
+        background: transparent;
+        box-shadow: none;
+        color: #ffffff;
+        transform: scale(1.06);
+      }
+      .amphion-lp-btn.active { color: #1ed760; }
+      #amphion-lp-playpause {
+        width: 48px;
+        height: 48px;
+        background: #1ed760;
+        color: #000000;
+        box-shadow: none;
+      }
+      #amphion-lp-playpause:hover {
+        background: #1fdf64;
+        transform: scale(1.04);
+        box-shadow: none;
+        filter: none;
+      }
+      #amphion-lp-playpause::after { display: none; }
+      #amphion-lp-playpause.is-playing {
+        background: #ffffff;
+        color: #000000;
+      }
+      #amphion-lp-playpause .amphion-lp-icon { width: 20px; height: 20px; }
+      #amphion-lp-volume-wrap { margin-top: 2px; }
+      #amphion-lp-vol-icon { color: #a7a7a7; font-size: 13px; }
+      #amphion-lp-volume { accent-color: #1ed760; height: 3px; }
+
+      #amphion-lp-right-panel {
+        background: linear-gradient(180deg, #121212 0, #0a0a0a 240px);
+      }
+      #amphion-lp-list-header {
+        padding: 12px 20px;
+        background: transparent;
+        border-bottom: 1px solid #1a1a1a;
+        gap: 16px;
+      }
+      #amphion-lp-count {
+        font-size: 12px;
+        font-weight: 600;
+        color: #a7a7a7;
+      }
+      #amphion-lp-search,
+      #amphion-lp-search:focus {
+        width: min(340px, 32vw);
+        height: 34px;
+        background: #1a1a1a;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        padding: 0 12px;
+        font-size: 12px;
+        color: #ffffff;
+      }
+      #amphion-lp-search::placeholder { color: #7a7a7a; }
+      #amphion-lp-search:focus {
+        background: #242424;
+        border-color: #3a3a3a;
+      }
+      #amphion-lp-list-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      #amphion-lp-list-header button {
+        background: transparent;
+        border: 0;
+        color: #a7a7a7;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 7px 10px;
+      }
+      #amphion-lp-list-header button:hover {
+        background: #1a1a1a;
+        color: #ffffff;
+        border-color: transparent;
+      }
+      #amphion-lp-folder-bar {
+        background: #0a0a0a;
+        border-bottom: 1px solid #161616;
+        padding: 10px 20px;
+        gap: 8px;
+        max-height: 188px;
+      }
+      #amphion-lp-folder-choices { gap: 8px; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+      .amphion-lp-folder-chip {
+        min-height: 44px;
+        gap: 8px;
+        padding: 5px 9px;
+        background: #161616;
+        border: 1px solid transparent;
+        border-radius: 4px;
+      }
+      .amphion-lp-folder-chip:hover {
+        background: #242424;
+        border-color: #2a2a2a;
+        transform: none;
+      }
+      .amphion-lp-folder-chip.selected {
+        background: #1ed760;
+        border-color: #1ed760;
+        color: #000000;
+        box-shadow: none;
+      }
+      .amphion-lp-folder-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 3px;
+        background: #242424;
+        color: #b3b3b3;
+        font-size: 13px;
+      }
+      .amphion-lp-folder-chip.selected .amphion-lp-folder-icon {
+        background: rgba(0,0,0,0.12);
+        color: #000000;
+      }
+      .amphion-lp-folder-label { font-size: 12px; font-weight: 700; }
+      .amphion-lp-folder-count,
+      .amphion-lp-folder-chip.selected .amphion-lp-folder-count {
+        background: transparent;
+        border: 0;
+        padding: 0;
+        color: #8a8a8a;
+        font-size: 10px;
+        font-weight: 600;
+      }
+      .amphion-lp-folder-chip.selected .amphion-lp-folder-count { color: rgba(0,0,0,0.62); }
+      .amphion-lp-folder-mode {
+        width: 30px;
+        height: 30px;
+        border-radius: 3px;
+        background: transparent;
+        border-color: transparent;
+        color: #8a8a8a;
+      }
+      .amphion-lp-folder-mode:hover { background: #1a1a1a; color: #ffffff; transform: none; }
+      .amphion-lp-folder-mode.active {
+        background: #1a1a1a;
+        color: #ffffff;
+        border-color: transparent;
+        box-shadow: none;
+      }
+
+      #amphion-lp-tracklist {
+        background: #0a0a0a;
+        padding: 6px 16px 32px;
+      }
+      #amphion-lp-tracklist::-webkit-scrollbar { width: 12px; }
+      #amphion-lp-tracklist::-webkit-scrollbar-track { background: transparent; }
+      #amphion-lp-tracklist::-webkit-scrollbar-thumb {
+        background: #333333;
+        border: 3px solid #0a0a0a;
+        border-radius: 8px;
+      }
+      .amphion-lp-folder-header {
+        margin: 16px 0 4px;
+        padding: 6px 10px;
+        gap: 8px;
+        background: transparent;
+        border: 0;
+        border-radius: 4px;
+      }
+      .amphion-lp-folder-header:hover { background: transparent; border: 0; }
+      .amphion-lp-folder-header.active-folder { background: transparent; border: 0; }
+      .amphion-lp-folder-chevron { width: 10px; color: #8a8a8a; font-size: 9px; }
+      .amphion-lp-folder-header svg path { fill: #8a8a8a !important; }
+      .amphion-lp-folder-name {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        text-transform: none;
+        color: #ffffff;
+      }
+      .amphion-lp-folder-count,
+      .amphion-lp-folder-header .amphion-lp-folder-count {
+        background: transparent;
+        border: 0;
+        padding: 0;
+        color: #8a8a8a;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .amphion-lp-folder-play {
+        opacity: 0;
+        background: transparent;
+        border: 0;
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 6px;
+      }
+      .amphion-lp-folder-header:hover .amphion-lp-folder-play { opacity: 1; }
+      .amphion-lp-folder-play:hover { background: transparent; color: #1ed760; }
+      .amphion-lp-folder-group {
+        display: block;
+        padding: 0;
+        margin: 0;
+        border: 0;
+      }
+      .amphion-lp-track {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        min-height: 56px;
+        padding: 6px 10px;
+        margin: 0;
+        overflow: visible;
+        background: transparent;
+        border: 0;
+        border-radius: 4px;
+        box-shadow: none;
+        transition: background 0.12s ease;
+      }
+      .amphion-lp-track:hover {
+        background: #1a1a1a;
+        border: 0;
+        transform: none;
+      }
+      .amphion-lp-track.amphion-lp-active {
+        background: #181818;
+        border: 0;
+      }
+      .amphion-lp-track-art {
+        width: 44px;
+        height: 44px;
+        aspect-ratio: auto;
+        border-radius: 3px;
+        background: #181818;
+        box-shadow: none;
+      }
+      .amphion-lp-track-art-placeholder {
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0;
+        color: #b3b3b3;
+        text-shadow: none;
+      }
+      .amphion-lp-track-num {
+        inset: 0;
+        width: auto;
+        min-width: 0;
+        height: auto;
+        border-radius: 3px;
+        background: rgba(0,0,0,0.55);
+        opacity: 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: #ffffff;
+        backdrop-filter: none;
+        transition: opacity 0.1s ease;
+      }
+      .amphion-lp-track:hover .amphion-lp-track-num,
+      .amphion-lp-track.amphion-lp-active .amphion-lp-track-num { opacity: 1; }
+      .amphion-lp-track-remove {
+        top: 2px;
+        right: 2px;
+        width: 20px;
+        height: 20px;
+        background: rgba(0,0,0,0.8);
+        color: #ffffff;
+        font-size: 10px;
+        opacity: 0;
+      }
+      .amphion-lp-track:hover .amphion-lp-track-remove { opacity: 1; }
+      .amphion-lp-track-info { width: auto; padding: 0; min-width: 0; }
+      .amphion-lp-track-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #ffffff;
+        line-height: 1.25;
+      }
+      .amphion-lp-track.amphion-lp-active .amphion-lp-track-name { color: #1ed760; }
+      .amphion-lp-track-meta {
+        margin-top: 3px;
+        font-size: 12px;
+        color: #a7a7a7;
+      }
+      .amphion-lp-track-dur {
+        display: block;
+        color: #a7a7a7;
+        font-size: 12px;
+        letter-spacing: 0;
+      }
+      .amphion-lp-track.amphion-lp-active .amphion-lp-track-dur { color: #a7a7a7; opacity: 1; }
+
+      #amphion-lp-dropzone {
+        color: #7a7a7a;
+        gap: 10px;
+        padding: 48px 32px;
+      }
+      #amphion-lp-dropzone-icon {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        margin-bottom: 6px;
+        border-radius: 50%;
+        background: #1a1a1a;
+        color: #1ed760;
+        font-size: 28px;
+        opacity: 1;
+      }
+      #amphion-lp-dropzone h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.4px; }
+      #amphion-lp-dropzone p { max-width: 460px; font-size: 13px; line-height: 1.5; color: #a7a7a7; }
+      #amphion-lp-dropzone-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .amphion-lp-cta-btn {
+        height: 38px;
+        padding: 0 18px;
+        border-radius: 500px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .amphion-lp-cta-btn.secondary,
+      .amphion-lp-cta-btn.tertiary {
+        background: transparent;
+        border: 1px solid #3a3a3a;
+        color: #ffffff;
+      }
+      .amphion-lp-cta-btn.secondary:hover,
+      .amphion-lp-cta-btn.tertiary:hover {
+        background: #1a1a1a;
+        border-color: #ffffff;
+        color: #ffffff;
+      }
+
+      #amphion-lp-mini {
+        bottom: 88px;
+        right: 16px;
+        background: #181818;
+        border: 1px solid #2a2a2a;
+        border-radius: 8px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      }
+      #amphion-lp-mini .mini-title { font-size: 12px; font-weight: 700; }
+      #amphion-lp-mini .mini-sub { font-size: 11px; color: #a7a7a7; }
+      #amphion-lp-mini-progress { background: #2a2a2a; }
+      #amphion-lp-mini-fill { background: #1ed760; }
+
+      @media (max-width: 900px) {
+        #amphion-lp-search, #amphion-lp-search:focus { width: min(220px, 28vw); }
+        #amphion-lp-list-header { flex-wrap: wrap; gap: 8px; }
+      }
+      @media (max-width: 760px) {
+        #amphion-lp-header { align-items: center; }
+        #amphion-lp-header h2 { font-size: 13px; }
+        #amphion-lp-header-actions { flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+        #amphion-lp-folder-btn, #amphion-lp-reload-btn, #amphion-lp-add-label { height: 30px; padding: 0 10px; }
+        #amphion-lp-sidebar {
+          align-items: center;
+          border-right: 0;
+          border-bottom: 1px solid #171717;
+          padding: 20px;
+        }
+        #amphion-lp-cover { width: min(52vw, 220px); align-self: center; }
+        #amphion-lp-info, #amphion-lp-progress-wrap, #amphion-lp-controls,
+        #amphion-lp-volume-wrap { width: 100%; }
+        #amphion-lp-title { font-size: 20px; }
+        #amphion-lp-tracklist { padding: 2px 8px 24px; }
+        #amphion-lp-track { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; }
+        #amphion-lp-track-art { width: 40px; height: 40px; }
+        #amphion-lp-search, #amphion-lp-search:focus { width: min(44vw, 240px); }
+      }
+
+      /* APPLE MUSIC DARK — acabado editorial, cálido y centrado en el álbum. */
+      #amphion-local-player {
+        --lp-accent: #fa2d48;
+        background: #111113;
+        color: #f5f5f7;
+        backdrop-filter: none;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #amphion-lp-header {
+        min-height: 58px;
+        padding: 12px 22px;
+        background: rgba(24,24,27,.97);
+        border-bottom: 1px solid rgba(255,255,255,.07);
+      }
+      #amphion-lp-header h2 { font-size: 14px; font-weight: 650; letter-spacing: .01em; }
+      #amphion-lp-header-actions { display:flex; align-items:center; gap:9px; }
+      #amphion-lp-folder-btn, #amphion-lp-reload-btn, #amphion-lp-add-label {
+        height:34px; padding:0 14px; border-radius:9px; font-size:12px; font-weight:650;
+      }
+      #amphion-lp-folder-btn, #amphion-lp-reload-btn {
+        background:#29292d; border:1px solid rgba(255,255,255,.07); color:#ededf0;
+      }
+      #amphion-lp-folder-btn:hover, #amphion-lp-reload-btn:hover { background:#38383d; color:#fff; transform:none; }
+      #amphion-lp-add-label { background:var(--lp-accent); color:#fff; border:0; cursor:pointer; }
+      #amphion-lp-add-label:hover { background:#ff4058; transform:translateY(-1px); }
+      #amphion-lp-close { width:34px; height:34px; background:#29292d; color:#c8c8cc; border-radius:9px; }
+      #amphion-lp-close:hover { background:#3a3a40; color:#fff; }
+      #amphion-lp-body { background:#111113; }
+      #amphion-lp-sidebar {
+        width:clamp(290px,27vw,360px); min-width:270px; align-items:stretch;
+        justify-content:center; gap:17px; padding:28px clamp(22px,2.6vw,36px);
+        background:linear-gradient(180deg,#202024,#17171a 52%,#131315);
+        border-right:1px solid rgba(255,255,255,.06);
+      }
+      #amphion-lp-cover {
+        width:min(100%,310px); height:auto; aspect-ratio:1; align-self:center;
+        border:0; border-radius:12px; background:#27272b;
+        box-shadow:0 18px 48px rgba(0,0,0,.42);
+      }
+      #amphion-lp-cover.playing { animation:none; border:0; box-shadow:0 18px 48px rgba(0,0,0,.42); }
+      #amphion-lp-info { text-align:left; }
+      #amphion-lp-title {
+        font-size:22px; line-height:1.16; letter-spacing:-.45px; font-weight:750;
+        margin:0 0 5px; white-space:normal; display:-webkit-box;
+        -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+      }
+      #amphion-lp-subtitle { color:#b7b7bd; font-size:13px; font-weight:500; }
+      #amphion-lp-folder-badge { margin-top:10px; padding:4px 9px; background:#29292d; border:0; color:#d0d0d5; font-size:10px; letter-spacing:0; border-radius:6px; }
+      #amphion-lp-progress-wrap { margin-top:4px; }
+      #amphion-lp-progress-bar { height:4px; border-radius:8px; background:#49494e; overflow:visible; }
+      #amphion-lp-progress-bar:hover { height:4px; }
+      #amphion-lp-progress-fill { border-radius:8px; background:#f5f5f7; box-shadow:none; }
+      #amphion-lp-progress-bar:hover #amphion-lp-progress-fill { background:var(--lp-accent); }
+      #amphion-lp-times { color:#a4a4aa; font-size:10px; letter-spacing:0; }
+      #amphion-lp-controls { justify-content:center; gap:17px; }
+      .amphion-lp-btn { width:34px; height:34px; color:#c3c3c8; }
+      .amphion-lp-btn:hover { color:#fff; background:transparent; box-shadow:none; transform:scale(1.08); }
+      .amphion-lp-btn.active { color:var(--lp-accent); }
+      #amphion-lp-playpause { width:52px; height:52px; background:#f5f5f7; color:#171719; border:0; box-shadow:0 3px 12px rgba(0,0,0,.22); }
+      #amphion-lp-playpause:hover { background:#fff; transform:scale(1.04); filter:none; box-shadow:0 4px 16px rgba(0,0,0,.28); }
+      #amphion-lp-playpause::after { display:none; }
+      #amphion-lp-playpause.is-playing { background:#f5f5f7; color:#171719; }
+      #amphion-lp-playpause .amphion-lp-icon { width:21px; height:21px; }
+      #amphion-lp-volume-wrap { margin-top:1px; }
+      #amphion-lp-vol-icon { color:#b6b6bb; font-size:13px; }
+      #amphion-lp-volume { accent-color:var(--lp-accent); height:3px; }
+      #amphion-lp-right-panel { background:linear-gradient(180deg,#202024 0,#17171a 240px,#141416); }
+      #amphion-lp-list-header { padding:13px 22px; background:rgba(20,20,22,.62); border-bottom:1px solid rgba(255,255,255,.07); gap:14px; }
+      #amphion-lp-count { color:#c3c3c8; font-size:12px; font-weight:600; }
+      #amphion-lp-search, #amphion-lp-search:focus {
+        width:min(350px,34vw); height:34px; padding:0 13px;
+        background:#2b2b30; border:1px solid transparent; border-radius:9px; color:#fff; font-size:12px;
+      }
+      #amphion-lp-search:focus { background:#333338; border-color:#55555c; }
+      #amphion-lp-search::placeholder { color:#a1a1a8; }
+      #amphion-lp-list-actions { display:flex; align-items:center; gap:5px; }
+      #amphion-lp-list-header button { padding:7px 9px; border:0; background:transparent; color:#bdbdc2; font-size:11px; }
+      #amphion-lp-list-header button:hover { color:#fff; background:rgba(255,255,255,.07); }
+      #amphion-lp-folder-bar { padding:12px 20px; gap:9px; max-height:184px; background:rgba(18,18,20,.54); border-color:rgba(255,255,255,.06); }
+      #amphion-lp-folder-choices { grid-template-columns:repeat(auto-fill,minmax(142px,1fr)); gap:8px; }
+      .amphion-lp-folder-chip { min-height:46px; padding:6px 10px; gap:9px; border-radius:9px; background:rgba(255,255,255,.065); border:1px solid rgba(255,255,255,.035); }
+      .amphion-lp-folder-chip:hover { background:rgba(255,255,255,.11); border-color:rgba(255,255,255,.08); transform:translateY(-1px); }
+      .amphion-lp-folder-chip.selected { background:rgba(250,45,72,.18); border-color:rgba(250,45,72,.48); color:#fff; box-shadow:none; }
+      .amphion-lp-folder-icon { width:30px; height:30px; border-radius:7px; background:rgba(255,255,255,.08); color:#d0d0d5; font-size:13px; }
+      .amphion-lp-folder-chip.selected .amphion-lp-folder-icon { background:rgba(250,45,72,.24); color:#ff6678; }
+      .amphion-lp-folder-label { font-size:11px; font-weight:650; }
+      .amphion-lp-folder-count, .amphion-lp-folder-chip.selected .amphion-lp-folder-count { padding:0; background:transparent; border:0; color:#a5a5ab; font-size:10px; font-weight:600; }
+      .amphion-lp-folder-chip.selected .amphion-lp-folder-count { color:#ff9aa5; }
+      .amphion-lp-folder-mode { width:30px; height:30px; background:transparent; border-color:transparent; color:#a5a5ab; border-radius:7px; }
+      .amphion-lp-folder-mode:hover, .amphion-lp-folder-mode.active { background:rgba(255,255,255,.09); border-color:transparent; color:#fff; box-shadow:none; transform:none; }
+      #amphion-lp-tracklist { padding:7px 18px 30px; background:#141416; }
+      #amphion-lp-tracklist::-webkit-scrollbar { width:11px; }
+      #amphion-lp-tracklist::-webkit-scrollbar-track { background:transparent; }
+      #amphion-lp-tracklist::-webkit-scrollbar-thumb { background:#48484e; border:3px solid #17171a; border-radius:9px; }
+      .amphion-lp-folder-header { margin:16px 0 5px; padding:7px 10px; gap:9px; border-radius:8px; background:rgba(255,255,255,.035); border:1px solid transparent; }
+      .amphion-lp-folder-header:hover { background:rgba(255,255,255,.07); border-color:transparent; }
+      .amphion-lp-folder-header.active-folder { background:rgba(255,255,255,.05); border-color:transparent; }
+      .amphion-lp-folder-chevron { color:#a7a7ad; }
+      .amphion-lp-folder-name { color:#f5f5f7; font-size:12px; font-weight:700; letter-spacing:.015em; text-transform:none; }
+      .amphion-lp-folder-count, .amphion-lp-folder-header .amphion-lp-folder-count { padding:0; background:transparent; border:0; color:#a7a7ad; font-size:10px; }
+      .amphion-lp-folder-play { color:#fff; background:rgba(250,45,72,.2); border-color:rgba(250,45,72,.35); }
+      .amphion-lp-folder-play:hover { color:#fff; background:var(--lp-accent); }
+      .amphion-lp-folder-group { display:block; padding:0; margin:0; border:0; }
+      .amphion-lp-track {
+        display:grid; grid-template-columns:46px minmax(0,1fr) auto; align-items:center;
+        gap:12px; min-height:58px; padding:6px 10px; margin:0; overflow:visible;
+        background:transparent; border:1px solid transparent; border-radius:8px; box-shadow:none;
+        transition:background .12s ease,border-color .12s ease;
+      }
+      .amphion-lp-track:hover { background:rgba(255,255,255,.075); border-color:transparent; transform:none; }
+      .amphion-lp-track.amphion-lp-active { background:rgba(250,45,72,.085); border-color:rgba(250,45,72,.12); }
+      .amphion-lp-track-art { width:46px; height:46px; aspect-ratio:auto; border-radius:6px; background:#29292e; box-shadow:0 3px 10px rgba(0,0,0,.18); }
+      .amphion-lp-track-art-placeholder { color:#d8d8dc; font-size:16px; letter-spacing:0; text-shadow:none; }
+      .amphion-lp-track-num { inset:0; width:auto; min-width:0; height:auto; border-radius:6px; background:rgba(15,15,17,.62); color:#fff; opacity:0; font-size:12px; backdrop-filter:blur(4px); }
+      .amphion-lp-track:hover .amphion-lp-track-num, .amphion-lp-track.amphion-lp-active .amphion-lp-track-num { opacity:1; }
+      .amphion-lp-track-remove { top:3px; right:3px; width:20px; height:20px; background:rgba(15,15,17,.82); color:#fff; font-size:10px; }
+      .amphion-lp-track-info { width:auto; min-width:0; padding:0; }
+      .amphion-lp-track-name { color:#f5f5f7; font-size:13px; font-weight:620; line-height:1.3; }
+      .amphion-lp-track.amphion-lp-active .amphion-lp-track-name { color:#ff6175; }
+      .amphion-lp-track-meta { margin-top:3px; color:#b0b0b6; font-size:11px; }
+      .amphion-lp-track-dur { display:block; color:#a7a7ad; font-size:11px; letter-spacing:0; }
+      .amphion-lp-track.amphion-lp-active .amphion-lp-track-dur { color:#b0b0b6; opacity:1; }
+      #amphion-lp-dropzone { color:#aaaab0; gap:11px; padding:48px 32px; }
+      #amphion-lp-dropzone-icon { display:grid; place-items:center; width:66px; height:66px; margin-bottom:5px; border-radius:18px; background:rgba(250,45,72,.13); color:#ff566c; font-size:32px; opacity:1; }
+      #amphion-lp-dropzone h3 { color:#f5f5f7; font-size:22px; font-weight:750; letter-spacing:-.3px; }
+      #amphion-lp-dropzone p { max-width:470px; color:#b0b0b6; font-size:13px; line-height:1.55; }
+      #amphion-lp-dropzone-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:17px; }
+      .amphion-lp-cta-btn { height:38px; padding:0 18px; border-radius:9px; font-size:12px; font-weight:700; }
+      .amphion-lp-cta-btn:not(.secondary):not(.tertiary) { background:var(--lp-accent); color:#fff; }
+      .amphion-lp-cta-btn:not(.secondary):not(.tertiary):hover { background:#ff4058; }
+      .amphion-lp-cta-btn.secondary, .amphion-lp-cta-btn.tertiary { background:rgba(255,255,255,.065); border:1px solid rgba(255,255,255,.11); color:#f5f5f7; }
+      .amphion-lp-cta-btn.secondary:hover, .amphion-lp-cta-btn.tertiary:hover { background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.18); color:#fff; }
+      #amphion-lp-mini { background:#242428; border:1px solid rgba(255,255,255,.1); border-radius:10px; }
+      #amphion-lp-mini-fill { background:var(--lp-accent); }
+      @media (max-width:760px) {
+        #amphion-lp-sidebar { align-items:center; padding:18px 20px; }
+        #amphion-lp-cover { width:min(52vw,220px); align-self:center; }
+        #amphion-lp-info { text-align:center; }
+        #amphion-lp-controls { justify-content:center; }
+        #amphion-lp-tracklist { padding:4px 8px 22px; }
+        .amphion-lp-track { grid-template-columns:42px minmax(0,1fr) auto; gap:10px; }
+        .amphion-lp-track-art { width:42px; height:42px; }
+      }
+
+      /* ================================================================
+         MOSAICO DE CARÁTULAS & REFINAMIENTO VISUAL (v0.7.15+)
+         ================================================================ */
+      #amphion-local-player {
+        --lp-hue: 152;
+        --lp-ambient: color-mix(in oklab, hsl(var(--lp-hue), 62%, 44%) 18%, transparent);
+        --lp-ambient-soft: color-mix(in oklab, hsl(var(--lp-hue), 50%, 36%) 10%, transparent);
+        background:
+          radial-gradient(ellipse 70% 55% at 14% 12%, var(--lp-ambient), transparent 68%),
+          radial-gradient(ellipse 55% 45% at 88% 88%, var(--lp-ambient-soft), transparent 65%),
+          #0d0d10;
+        transition: background 0.5s ease;
+      }
+      #amphion-lp-header {
+        background: rgba(18, 18, 22, 0.86);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      #amphion-lp-sidebar {
+        background:
+          radial-gradient(circle at 50% 24%, var(--lp-ambient), transparent 66%),
+          linear-gradient(180deg, rgba(24, 24, 29, 0.92), rgba(14, 14, 17, 0.98));
+        border-right: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      #amphion-lp-cover {
+        border-radius: 14px;
+        box-shadow:
+          0 22px 52px rgba(0, 0, 0, 0.55),
+          0 0 0 1px rgba(255, 255, 255, 0.08);
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+      }
+      #amphion-lp-cover.playing {
+        box-shadow:
+          0 24px 60px rgba(0, 0, 0, 0.62),
+          0 0 42px var(--lp-ambient),
+          0 0 0 1px rgba(255, 255, 255, 0.14);
+      }
+      #amphion-lp-times { font-variant-numeric: tabular-nums; }
+      #amphion-lp-vol-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        color: #b6b6bb;
+        transition: color 0.15s ease;
+      }
+      #amphion-lp-vol-icon:hover { color: #ffffff; }
+      .amphion-lp-search-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        color: #8e8e98;
+      }
+      .amphion-lp-search-wrap:focus-within { color: #f5f5f7; }
+      .amphion-lp-search-icon {
+        position: absolute;
+        left: 11px;
+        display: inline-flex;
+        pointer-events: none;
+        color: inherit;
+      }
+      #amphion-lp-search,
+      #amphion-lp-search:focus {
+        padding-left: 32px;
+      }
+      #amphion-lp-folder-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .amphion-lp-folder-chevron,
+      .amphion-lp-folder-play,
+      .amphion-lp-mini-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+      #amphion-lp-close,
+      .amphion-lp-track-remove {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #amphion-lp-right-panel {
+        background: linear-gradient(180deg, rgba(20, 20, 24, 0.72) 0, rgba(13, 13, 16, 0.96) 240px);
+      }
+      #amphion-lp-list-header {
+        background: rgba(18, 18, 22, 0.72);
+        backdrop-filter: blur(12px);
+      }
+      #amphion-lp-track-view-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 3px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 9px;
+      }
+      #amphion-lp-list-header #amphion-lp-track-view-toggle button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 26px;
+        padding: 0;
+        border-radius: 6px;
+        font-size: 13px;
+        color: #9e9ea7;
+        background: transparent;
+      }
+      #amphion-lp-list-header #amphion-lp-track-view-toggle button:hover {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      #amphion-lp-list-header #amphion-lp-track-view-toggle button.active {
+        color: #ffffff;
+        background: color-mix(in oklab, var(--lp-accent) 28%, #2a2a30);
+        box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--lp-accent) 45%, transparent);
+      }
+
+      /* Scrollbar moderna con fallback */
+      #amphion-lp-tracklist,
+      #amphion-lp-folder-bar,
+      #amphion-lp-sidebar {
+        --lp-scroll-thumb: rgba(255, 255, 255, 0.2);
+        --lp-scroll-track: transparent;
+        scrollbar-width: thin;
+        scrollbar-color: var(--lp-scroll-thumb) var(--lp-scroll-track);
+      }
+      @supports not (scrollbar-color: auto) {
+        #amphion-lp-tracklist,
+        #amphion-lp-folder-bar,
+        #amphion-lp-sidebar { scrollbar-width: auto; }
+        #amphion-lp-tracklist::-webkit-scrollbar,
+        #amphion-lp-folder-bar::-webkit-scrollbar,
+        #amphion-lp-sidebar::-webkit-scrollbar { width: 8px; }
+        #amphion-lp-tracklist::-webkit-scrollbar-thumb,
+        #amphion-lp-folder-bar::-webkit-scrollbar-thumb,
+        #amphion-lp-sidebar::-webkit-scrollbar-thumb {
+          background: var(--lp-scroll-thumb);
+          border-radius: 999px;
+        }
+      }
+
+      /* Vista Mosaico por defecto (tarjetas con carátula protagonista) */
+      #amphion-local-player:not(.tracks-list-view) #amphion-lp-tracklist {
+        padding: 10px 20px 36px;
+        background: transparent;
+      }
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-folder-group {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+        gap: 14px;
+        padding: 10px 2px 22px;
+      }
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-track {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        min-height: 0;
+        padding: 10px;
+        margin: 0;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow:
+          0 6px 18px rgba(0, 0, 0, 0.24),
+          inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        transition:
+          transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+          background 0.18s ease,
+          border-color 0.18s ease,
+          box-shadow 0.22s ease;
+      }
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-track:hover {
+        transform: translateY(-3px);
+        background: rgba(255, 255, 255, 0.085);
+        border-color: rgba(255, 255, 255, 0.14);
+        box-shadow:
+          0 16px 32px rgba(0, 0, 0, 0.42),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-track.amphion-lp-active {
+        background: color-mix(in oklab, var(--lp-accent) 13%, #19191d);
+        border-color: color-mix(in oklab, var(--lp-accent) 48%, transparent);
+        box-shadow:
+          0 14px 30px rgba(0, 0, 0, 0.45),
+          0 0 24px color-mix(in oklab, var(--lp-accent) 18%, transparent);
+      }
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-track-art {
+        position: relative;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        border-radius: 8px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 25% 20%, hsla(var(--cover-hue, 195), 68%, 62%, 0.72), transparent 58%),
+          linear-gradient(145deg, hsl(var(--cover-hue, 195), 38%, 28%), #121418 84%);
+        box-shadow:
+          0 8px 20px rgba(0, 0, 0, 0.36),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+      }
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-track-cover {
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-track:hover .amphion-lp-track-cover {
+        transform: scale(1.045);
+      }
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-track-art-placeholder {
+        font-size: clamp(28px, 3.2vw, 44px);
+        font-weight: 800;
+        color: rgba(255, 255, 255, 0.9);
+        text-shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
+      }
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-track-num {
+        inset: auto;
+        top: 8px;
+        left: 8px;
+        width: 26px;
+        min-width: 26px;
+        height: 26px;
+        border-radius: 999px;
+        background: rgba(12, 12, 16, 0.68);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(8px);
+        opacity: 1;
+        font-size: 10.5px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-track.amphion-lp-active .amphion-lp-track-num {
+        background: var(--lp-accent);
+        border-color: rgba(255, 255, 255, 0.25);
+        color: #ffffff;
+      }
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-track-remove {
+        top: 8px;
+        right: 8px;
+        width: 26px;
+        height: 26px;
+        border-radius: 999px;
+        background: rgba(12, 12, 16, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(8px);
+        font-size: 11px;
+      }
+      .amphion-lp-card-play {
+        display: none;
+      }
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-card-play {
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        z-index: 2;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--lp-accent);
+        color: #ffffff;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+        opacity: 0;
+        transform: translateY(6px) scale(0.92);
+        transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+      }
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-track:hover .amphion-lp-card-play,
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-track.amphion-lp-active .amphion-lp-card-play {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-track-info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 0 2px;
+      }
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-track-name {
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.28;
+        color: #f5f5f7;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .amphion-lp-track-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        min-width: 0;
+      }
+      #amphion-local-player.tracks-list-view .amphion-lp-track-footer .amphion-lp-track-dur {
+        display: none;
+      }
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-track-meta {
+        margin-top: 0;
+        font-size: 11.5px;
+        color: #a9a9b2;
+        flex: 1;
+        min-width: 0;
+      }
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-track-footer .amphion-lp-track-dur {
+        display: inline-block;
+        font-size: 10.5px;
+        color: #8f8f99;
+        font-variant-numeric: tabular-nums;
+      }
+      #amphion-local-player:not(.tracks-list-view) .amphion-lp-track > .amphion-lp-track-dur {
+        display: none;
+      }
+      @media (max-width: 760px) {
+        #amphion-local-player:not(.tracks-list-view) .amphion-lp-folder-group {
+          grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+          gap: 10px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #amphion-local-player,
+        #amphion-lp-cover,
+        .amphion-lp-track,
+        .amphion-lp-track-cover,
+        .amphion-lp-card-play {
+          transition: none !important;
+          animation: none !important;
+        }
       }
 
       /* Ecualizador animado (pistas activas) */
@@ -1528,7 +2633,7 @@
     }
   };
 
-  const VERSION = '0.7.12';
+  const VERSION = '0.7.15';
 
   const THEME_STORAGE_KEY = 'amphion-theme';
   let activeTheme = 'classic';
@@ -2069,12 +3174,37 @@
     let activeFolderName = '~/Música';
     let searchFilter = '';
     let selectedFolder = '';  // '' = todas las carpetas
+    let folderViewMode = 'grid';
+    let trackViewMode = localStorage.getItem('amphion-lp-track-view') || 'mosaic';
     let metaProbeToken = 0;
     let metaAudio = null;
     let artworkQueue = [];
     let artworkWorkers = 0;
     let artworkUrls = new Map();
     const MAX_COVER_FILE_BYTES = 12 * 1024 * 1024;
+
+    const LP_ICONS = {
+      close: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+      folder: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',
+      music: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+      dropzoneMusic: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+      search: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+      grid: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+      list: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>',
+      volHigh: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+      volLow: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
+      volMute: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>',
+      prev: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6V6zm10 0L10 12l6 6V6z"/></svg>',
+      next: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2V6zM4 18l6-6-6-6v12z"/></svg>',
+      play: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.3-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14z"/></svg>',
+      pause: '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.3"/><rect x="13.5" y="5" width="4" height="14" rx="1.3"/></svg>',
+      open: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>',
+      chevronRight: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>',
+      chevronDown: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>',
+      playSmall: '<svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.3-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14z"/></svg>',
+    };
+
+    const getVolumeIconHtml = (vol) => (vol === 0 ? LP_ICONS.volMute : vol < 0.4 ? LP_ICONS.volLow : LP_ICONS.volHigh);
 
     const isAudioFile = (file) => !!file
       && (/\.(mp3|flac|ogg|wav|aac|m4a|opus|wma)$/i.test(file.name || '')
@@ -2133,8 +3263,13 @@
     const saveDirHandle = async (handle) => {
       try {
         const db = await openDb();
-        const tx = db.transaction('handles', 'readwrite');
-        tx.objectStore('handles').put(handle, 'music_dir');
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction('handles', 'readwrite');
+          tx.objectStore('handles').put(handle, 'music_dir');
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error);
+        });
       } catch (e) {}
     };
 
@@ -2149,6 +3284,10 @@
         });
       } catch (e) { return null; }
     };
+
+    let restorePromise = null;
+    let lastLibraryScanAt = 0;
+    let autoRestoreStarted = false;
 
     // Utilidades
     const esc = (str) => String(str || '').replace(/[&<>"']/g, (ch) => (
@@ -2310,7 +3449,7 @@
       const ok = await playViaWebAudio(t, sessionSnapshot);
       if (!ok && sessionSnapshot === playSession) {
         const errMsg = a.error ? `código ${a.error.code}` : 'formato no compatible';
-        showToast(`⚠ No se pudo reproducir "${t.name}" (${errMsg})`);
+        showToast(`No se pudo reproducir "${t.name}" (${errMsg})`);
         isPlaying = false;
         updatePlayUI();
       }
@@ -2345,32 +3484,6 @@
       updateTrackUI();
     };
 
-    // Espera a que el elemento tenga datos suficientes para sonar y resuelve
-    // sin lanzar excepciones, para poder reintentar play() con seguridad.
-    const waitForPlayable = (a, timeoutMs = 6000) => new Promise((resolve) => {
-      if (a.readyState >= 2) {
-        resolve(true);
-        return;
-      }
-      let settled = false;
-      let timer = null;
-      const finish = (ok) => {
-        if (settled) return;
-        settled = true;
-        if (timer) clearTimeout(timer);
-        a.removeEventListener('loadeddata', onReady);
-        a.removeEventListener('canplay', onReady);
-        a.removeEventListener('error', onError);
-        resolve(ok);
-      };
-      const onReady = () => finish(true);
-      const onError = () => finish(false);
-      timer = setTimeout(() => finish(a.readyState >= 1), timeoutMs);
-      a.addEventListener('loadeddata', onReady);
-      a.addEventListener('canplay', onReady);
-      a.addEventListener('error', onError);
-    });
-
     // Confirma que el navegador realmente arrancó: algunas versiones de
     // Chromium resuelven play() y dejan el elemento en pausa.
     const confirmPlayback = (a, timeoutMs = 1000) => new Promise((resolve) => {
@@ -2394,8 +3507,8 @@
       a.addEventListener('timeupdate', onPlaying);
     });
 
-    // Reproduce el audio reintentando si el navegador aborta la petición
-    // mientras termina de cargar el blob (causa del "no arranca al primer click").
+    // Inicia play() sin esperar canplay: el navegador carga y decodifica en
+    // paralelo, evitando introducir varios segundos de latencia al seleccionar.
     const startMediaPlayback = async (a, sessionSnapshot) => {
       // Un error previo deja el elemento en NETWORK_NO_SOURCE: reiniciar la
       // carga permite que el primer click vuelva a intentarlo con limpio.
@@ -2406,9 +3519,6 @@
       }
       for (let attempt = 0; attempt < 3; attempt++) {
         if (sessionSnapshot !== playSession) return 'stale';
-        const ready = await waitForPlayable(a);
-        if (sessionSnapshot !== playSession) return 'stale';
-        if (!ready && a.readyState < 1) return 'error';
         try {
           await a.play();
           if (sessionSnapshot !== playSession) return 'stale';
@@ -2423,6 +3533,86 @@
       return a.paused ? 'error' : 'playing';
     };
 
+    // ------------------------------------------------------------------
+    // EXCLUSIVIDAD DE AUDIO — mientras suena una pista local, Spotify debe
+    // quedar en pausa. Se cubren los tres caminos posibles porque el objeto
+    // interno de React no siempre expone player.pause() en todas las builds.
+    // ------------------------------------------------------------------
+    let spotifyGuardTimer = null;
+    let suppressSpotifyClickHandling = false;
+
+    const spotifyPlayControl = () => document.querySelector('[data-testid="control-button-playpause"]');
+
+    const spotifyIsPlaying = () => {
+      const control = spotifyPlayControl();
+      if (control) {
+        const label = (control.getAttribute('aria-label') || '').toLowerCase();
+        if (/pausar|pause/.test(label)) return true;
+        if (/reproducir|play|reanudar|resume/.test(label)) return false;
+      }
+      return Array.from(document.querySelectorAll('audio')).some((el) => el !== audio && !el.paused);
+    };
+
+    const pauseSpotifyPlayback = () => {
+      try {
+        const services = getServices();
+        if (services && services.player && typeof services.player.pause === 'function') {
+          const result = services.player.pause();
+          if (result && typeof result.catch === 'function') result.catch(() => {});
+        }
+      } catch (e) {}
+
+      const control = spotifyPlayControl();
+      if (control) {
+        const label = (control.getAttribute('aria-label') || '').toLowerCase();
+        if (/pausar|pause/.test(label)) {
+          suppressSpotifyClickHandling = true;
+          try { control.click(); } finally { suppressSpotifyClickHandling = false; }
+        }
+      }
+
+      // Respaldo directo: si Spotify mantiene vivo su elemento de audio,
+      // detenerlo asegura que jamás se mezcle con la pista local.
+      document.querySelectorAll('audio').forEach((el) => {
+        if (el === audio) return;
+        if (!el.paused) {
+          try { el.pause(); } catch (e) {}
+        }
+      });
+    };
+
+    const stopSpotifyGuard = () => {
+      if (spotifyGuardTimer) {
+        clearInterval(spotifyGuardTimer);
+        spotifyGuardTimer = null;
+      }
+    };
+
+    const startSpotifyGuard = () => {
+      pauseSpotifyPlayback();
+      if (spotifyGuardTimer) return;
+      spotifyGuardTimer = setInterval(() => {
+        if (!isPlaying) {
+          stopSpotifyGuard();
+          return;
+        }
+        if (spotifyIsPlaying()) pauseSpotifyPlayback();
+      }, 800);
+    };
+
+    // Exclusividad inversa: si el usuario inicia Spotify mientras suena una
+    // pista local, Amphion pausa el reproductor local para no solapar audio.
+    const pauseLocalIfSpotifyStarts = (event) => {
+      if (!isPlaying || suppressSpotifyClickHandling) return;
+      const target = event.target && event.target.closest
+        && event.target.closest('[data-testid="control-button-playpause"], [data-testid="play-button"]');
+      if (!target) return;
+      setTimeout(() => {
+        if (isPlaying && spotifyIsPlaying()) pause();
+      }, 250);
+    };
+    document.addEventListener('click', pauseLocalIfSpotifyStarts, true);
+
     const play = (idx) => {
       if (idx !== undefined && idx !== currentIdx) {
         loadTrack(idx);
@@ -2434,16 +3624,9 @@
       const t = tracks[currentIdx];
       const sessionSnapshot = ++playSession;
 
-      // Pausar Spotify Web Player después de arrancar el audio local: recorrer
-      // el árbol React de Spotify es costoso y no debe retrasar el gesto de play.
-      const pauseSpotifyPlayer = () => {
-        try {
-          if (window.Amphion && typeof window.Amphion.pause === 'function') {
-            window.Amphion.pause();
-          }
-        } catch (e) {}
-      };
-      setTimeout(pauseSpotifyPlayer, 0);
+      // Pausa Spotify en el mismo gesto y deja una vigilancia activa para que
+      // no se reanude solo si el Web Player cambia de estado o de canción.
+      startSpotifyGuard();
 
       if (usingWebAudio && waBuffer) {
         if (waCtx && waCtx.state === 'suspended') waCtx.resume().catch(() => {});
@@ -2476,12 +3659,13 @@
         if (!ok) {
           isPlaying = false;
           updatePlayUI();
-          showToast(`⚠ Error al reproducir "${t.name}": audio bloqueado o formato no compatible`);
+          showToast(`Error al reproducir "${t.name}": audio bloqueado o formato no compatible`);
         }
       });
     };
 
     const pause = () => {
+      stopSpotifyGuard();
       // Invalida promesas de play() o decodificaciones WebAudio aún pendientes.
       playSession++;
       if (usingWebAudio && waCtx && waBuffer) {
@@ -2687,7 +3871,7 @@
       job.batch.found += found ? 1 : 0;
       job.batch.finished++;
       if (job.batch.finished === job.batch.total) {
-        showToast(`🖼 Carátulas detectadas: ${job.batch.found}/${job.batch.total}; las demás usan portada generada.`);
+        showToast(`Carátulas detectadas: ${job.batch.found}/${job.batch.total}; las demás usan portada generada.`);
       }
     };
 
@@ -2757,6 +3941,79 @@
       return files;
     };
 
+    // Escanea la carpeta recordada sin pedirla de nuevo. Si Chrome exige
+    // confirmar el permiso, sólo se solicita durante un gesto del usuario.
+    const scanSavedLibrary = async ({ interactive = false, announce = false } = {}) => {
+      if (restorePromise) return restorePromise;
+      restorePromise = (async () => {
+        let handle = activeDirectoryHandle || await getSavedDirHandle();
+        if (!handle) return false;
+
+        let permission = 'granted';
+        try {
+          if (handle.queryPermission) {
+            permission = await handle.queryPermission({ mode: 'read' });
+          }
+          if (permission !== 'granted' && interactive && handle.requestPermission) {
+            permission = await handle.requestPermission({ mode: 'read' });
+          }
+        } catch (e) {
+          return false;
+        }
+        if (permission !== 'granted') return false;
+
+        activeDirectoryHandle = handle;
+        activeFolderName = handle.name;
+        const files = await scanDirectory(handle, handle.name);
+        if (!files.some(isAudioFile)) {
+          if (announce) showToast(`No se encontraron canciones de audio en ${handle.name}`);
+          return false;
+        }
+
+        const before = tracks.length;
+        addFiles(files, handle.name, { silent: true });
+        lastLibraryScanAt = Date.now();
+        const added = tracks.length - before;
+        if (announce || added > 0) {
+          showToast(added > 0
+            ? `${added} canción${added > 1 ? 'es nuevas' : ' nueva'} en ${handle.name} (Total: ${tracks.length})`
+            : `Biblioteca al día: ${tracks.length} canciones en ${handle.name}`);
+        }
+        return true;
+      })().finally(() => { restorePromise = null; });
+      return restorePromise;
+    };
+
+    // Recupera la carpeta al arrancar Amphion. Si el permiso quedó pendiente,
+    // aprovecha el primer clic del usuario (gesto válido para Chrome).
+    const autoRestoreLibrary = async () => {
+      if (autoRestoreStarted) return;
+      autoRestoreStarted = true;
+      const handle = activeDirectoryHandle || await getSavedDirHandle();
+      if (!handle) return;
+      activeDirectoryHandle = handle;
+      activeFolderName = handle.name;
+
+      let permission = 'prompt';
+      try {
+        if (handle.queryPermission) permission = await handle.queryPermission({ mode: 'read' });
+      } catch (e) {
+        return;
+      }
+      if (permission === 'granted') {
+        await scanSavedLibrary();
+        return;
+      }
+
+      const grantOnFirstClick = async () => {
+        try {
+          const result = await handle.requestPermission({ mode: 'read' });
+          if (result === 'granted') await scanSavedLibrary();
+        } catch (e) {}
+      };
+      document.addEventListener('click', grantOnFirstClick, { once: true, capture: true });
+    };
+
     // Escaneo recursivo para drag & drop de carpetas desde el explorador
     const scanEntry = async (entry, path = '') => {
       if (entry.isFile) {
@@ -2787,7 +4044,7 @@
 
     // Recargar y detectar automáticamente canciones nuevas en la carpeta de música
     const reloadLocalLibrary = async () => {
-      showToast('🔄 Escaneando carpetas de música en busca de nuevas canciones...');
+      showToast('Escaneando carpetas de música en busca de nuevas canciones...');
       let handle = activeDirectoryHandle;
       if (!handle) {
         handle = await getSavedDirHandle();
@@ -2828,17 +4085,18 @@
 
       const files = await scanDirectory(handle, handle.name);
       if (!files.some(isAudioFile)) {
-        showToast(`⚠ No se encontraron canciones de audio en ${handle.name}`);
+        showToast(`No se encontraron canciones de audio en ${handle.name}`);
         return;
       }
 
       const prevCount = tracks.length;
-      addFiles(files, handle.name);
+      addFiles(files, handle.name, { silent: true });
+      lastLibraryScanAt = Date.now();
       const newAdded = tracks.length - prevCount;
       if (newAdded > 0) {
-        showToast(`✨ Se detectaron ${newAdded} canciones nuevas en ${handle.name} (Total: ${tracks.length})`);
+        showToast(`Se detectaron ${newAdded} canciones nuevas en ${handle.name} (Total: ${tracks.length})`);
       } else {
-        showToast(`✅ Colección al día: ${tracks.length} canciones en ${handle.name} sin cambios`);
+        showToast(`Colección al día: ${tracks.length} canciones en ${handle.name} sin cambios`);
       }
     };
 
@@ -2847,7 +4105,7 @@
       renderTrackList();
     };
 
-    const addFiles = (files, defaultFolder = '') => {
+    const addFiles = (files, defaultFolder = '', { silent = false } = {}) => {
       const newTracks = [];
       const inputFiles = Array.from(files || []);
       const imagesByFolder = new Map();
@@ -2881,7 +4139,7 @@
       });
 
       if (newTracks.length === 0 && tracks.length === 0) {
-        showToast('⚠ No se encontraron archivos de audio compatibles (.mp3, .flac, .wav, .m4a)');
+        if (!silent) showToast('No se encontraron archivos de audio compatibles (.mp3, .flac, .wav, .m4a)');
         return;
       }
 
@@ -2896,7 +4154,7 @@
       if (newTracks.length > 0) {
         startArtworkProbe(newTracks);
         startMetaProbe();
-        showToast(`🎵 ${newTracks.length} canción${newTracks.length > 1 ? 'es' : ''} cargada${newTracks.length > 1 ? 's' : ''} en carpetas`);
+        if (!silent) showToast(`${newTracks.length} canción${newTracks.length > 1 ? 'es' : ''} cargada${newTracks.length > 1 ? 's' : ''} en carpetas`);
       }
     };
 
@@ -2939,7 +4197,7 @@
       showDropzone(true);
       renderTrackList();
       updateTrackUI();
-      showToast('🗑 Lista de música local vaciada');
+      showToast('Lista de música local vaciada');
     };
 
     const openFolderPicker = async () => {
@@ -2949,9 +4207,11 @@
           activeDirectoryHandle = handle;
           activeFolderName = handle.name;
           await saveDirHandle(handle);
-          showToast(`📁 Carpeta seleccionada: ${handle.name}. Escaneando canciones...`);
+          showToast(`Carpeta seleccionada: ${handle.name}. Escaneando canciones...`);
           const files = await scanDirectory(handle, handle.name);
-          addFiles(files, handle.name);
+          addFiles(files, handle.name, { silent: true });
+          lastLibraryScanAt = Date.now();
+          showToast(`${tracks.length} canciones disponibles en ${handle.name}`);
           return;
         } catch (e) {
           if (e.name === 'AbortError') return;
@@ -2969,27 +4229,31 @@
 
       const overlay = document.createElement('div');
       overlay.id = 'amphion-local-player';
+      if (trackViewMode === 'list') overlay.classList.add('tracks-list-view');
       overlay.innerHTML = `
         <div id="amphion-lp-header">
           <h2>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="#1ed760">
-              <path d="M12 3a9 9 0 100 18A9 9 0 0012 3zm4.26 12.95a.56.56 0 01-.77.19c-2.12-1.3-4.79-1.59-7.94-.87a.56.56 0 01-.25-1.09c3.44-.79 6.4-.45 8.77 1.01.27.16.35.5.19.76zm1.14-2.54a.7.7 0 01-.96.23c-2.42-1.49-6.11-1.92-8.97-1.05a.7.7 0 01-.41-1.34c3.27-.99 7.33-.51 10.11 1.2.33.2.44.63.23.96zm.1-2.65c-2.9-1.72-7.69-1.88-10.46-1.04a.84.84 0 11-.49-1.61c3.17-.96 8.44-.78 11.77 1.21a.84.84 0 11-.82 1.44z"/>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+              <rect width="24" height="24" rx="6" fill="#1b1b20" stroke="rgba(255,255,255,0.1)"/>
+              <path d="M6.5 18L12 6l5.5 12" stroke="#f5f5f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.5 14.5c2.1-1.5 4.9-1.5 7 0" stroke="var(--lp-accent, #fa2d48)" stroke-width="1.9" stroke-linecap="round"/>
+              <line x1="12" y1="10.2" x2="12" y2="16" stroke="#f5f5f7" stroke-opacity="0.88" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
-            Reproductor de Música Descargada · Local
+            Música local
           </h2>
-          <div style="display:flex;align-items:center;gap:10px;">
-            <button id="amphion-lp-folder-btn" title="Detectar automáticamente carpetas de música (ej. ~/Música)">
-              📁 Escanear Carpeta
+          <div id="amphion-lp-header-actions">
+            <button id="amphion-lp-folder-btn" title="Elegir la carpeta de música que se recordará entre sesiones">
+              Carpeta
             </button>
             <input id="amphion-lp-folder-input" type="file" webkitdirectory directory multiple style="display:none;">
-            <button id="amphion-lp-reload-btn" title="Recargar y buscar canciones nuevas en la carpeta">
-              🔄 Recargar canciones
+            <button id="amphion-lp-reload-btn" title="Recargar canciones: busca canciones nuevas en la carpeta recordada">
+              Recargar
             </button>
-            <label id="amphion-lp-add-label" style="background:#1ed760;border:none;border-radius:500px;padding:7px 16px;font-size:12px;font-weight:800;color:#121212;cursor:pointer;transition:transform 0.12s,background 0.12s;" title="Añadir canciones sueltas">
-              + Añadir archivos
+            <label id="amphion-lp-add-label" title="Añadir canciones sueltas">
+              + Añadir
               <input id="amphion-lp-file-input" type="file" multiple accept="audio/*,image/jpeg,image/png,image/webp,.mp3,.flac,.ogg,.wav,.aac,.m4a,.opus,.wma" style="display:none;">
             </label>
-            <button id="amphion-lp-close" title="Cerrar reproductor local">✕</button>
+            <button id="amphion-lp-close" title="Cerrar reproductor local" aria-label="Cerrar reproductor local">${LP_ICONS.close}</button>
           </div>
         </div>
         <div id="amphion-lp-body">
@@ -3006,7 +4270,7 @@
             <div id="amphion-lp-info">
               <div id="amphion-lp-title">Sin reproducción</div>
               <div id="amphion-lp-subtitle">Selecciona o arrastra una pista</div>
-              <div id="amphion-lp-folder-badge" style="display:none;">📁 Carpeta</div>
+              <div id="amphion-lp-folder-badge" style="display:none;"></div>
             </div>
             <div id="amphion-lp-progress-wrap">
               <div id="amphion-lp-progress-bar">
@@ -3047,7 +4311,7 @@
               </button>
             </div>
             <div id="amphion-lp-volume-wrap">
-              <span id="amphion-lp-vol-icon" title="Silenciar">🔊</span>
+              <span id="amphion-lp-vol-icon" title="Silenciar">${LP_ICONS.volHigh}</span>
               <input id="amphion-lp-volume" type="range" min="0" max="1" step="0.02" value="0.85">
             </div>
           </div>
@@ -3056,22 +4320,29 @@
             <div id="amphion-lp-list-header">
               <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:0;">
                 <span id="amphion-lp-count">0 canciones</span>
-                <input id="amphion-lp-search" type="search" placeholder="🔍 Buscar canción, artista o carpeta..." title="Filtrar por nombre, artista o carpeta">
+                <div class="amphion-lp-search-wrap">
+                  <span class="amphion-lp-search-icon" aria-hidden="true">${LP_ICONS.search}</span>
+                  <input id="amphion-lp-search" type="search" placeholder="Buscar canción, artista o carpeta..." title="Filtrar por nombre, artista o carpeta">
+                </div>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-                <button id="amphion-lp-collapse-all" title="Contraer o expandir todas las carpetas">📂 Contraer todas</button>
-                <button id="amphion-lp-clear-btn" title="Vaciar toda la lista">Vaciar lista</button>
+              <div id="amphion-lp-list-actions">
+                <div id="amphion-lp-track-view-toggle" role="group" aria-label="Vista de canciones">
+                  <button type="button" id="amphion-lp-view-mosaic" class="${trackViewMode !== 'list' ? 'active' : ''}" title="Vista en mosaico de carátulas" aria-pressed="${trackViewMode !== 'list'}">${LP_ICONS.grid}</button>
+                  <button type="button" id="amphion-lp-view-list" class="${trackViewMode === 'list' ? 'active' : ''}" title="Vista en lista compacta" aria-pressed="${trackViewMode === 'list'}">${LP_ICONS.list}</button>
+                </div>
+                <button id="amphion-lp-collapse-all" title="Contraer o expandir todas las carpetas">Contraer</button>
+                <button id="amphion-lp-clear-btn" title="Vaciar toda la lista">Vaciar</button>
               </div>
             </div>
             <div id="amphion-lp-folder-bar"></div>
             <div id="amphion-lp-dropzone">
-              <div id="amphion-lp-dropzone-icon">📁</div>
-              <h3>Detección automática de canciones y carpetas</h3>
-              <p>Escanea automáticamente tus carpetas de música (ej. <b>~/Música</b> o <b>~/Descargas/Spotify</b>) o arrastra canciones aquí.</p>
-              <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px;">
-                <button id="amphion-lp-pick-folder-btn" class="amphion-lp-cta-btn">📁 Escanear Carpeta de Música</button>
-                <button id="amphion-lp-reload-empty-btn" class="amphion-lp-cta-btn secondary">🔄 Recargar canciones</button>
-                <button id="amphion-lp-pick-btn" class="amphion-lp-cta-btn tertiary">📄 Añadir archivos sueltos</button>
+              <div id="amphion-lp-dropzone-icon">${LP_ICONS.dropzoneMusic}</div>
+              <h3>Tu música, en primer plano</h3>
+              <p>Amphion recuerda tu carpeta y detecta las canciones nuevas. También puedes arrastrar archivos aquí.</p>
+              <div id="amphion-lp-dropzone-actions">
+                <button id="amphion-lp-pick-folder-btn" class="amphion-lp-cta-btn">Elegir carpeta</button>
+                <button id="amphion-lp-reload-empty-btn" class="amphion-lp-cta-btn secondary">Recargar</button>
+                <button id="amphion-lp-pick-btn" class="amphion-lp-cta-btn tertiary">Añadir archivos</button>
               </div>
             </div>
             <div id="amphion-lp-tracklist" style="display:none;"></div>
@@ -3095,17 +4366,34 @@
       if (reloadEmptyBtn) reloadEmptyBtn.onclick = () => reloadLocalLibrary();
 
       const collapseAllBtn = overlay.querySelector('#amphion-lp-collapse-all');
+      const viewMosaicBtn = overlay.querySelector('#amphion-lp-view-mosaic');
+      const viewListBtn = overlay.querySelector('#amphion-lp-view-list');
+      const setTrackViewMode = (mode) => {
+        trackViewMode = mode === 'list' ? 'list' : 'mosaic';
+        localStorage.setItem('amphion-lp-track-view', trackViewMode);
+        overlay.classList.toggle('tracks-list-view', trackViewMode === 'list');
+        if (viewMosaicBtn) {
+          viewMosaicBtn.classList.toggle('active', trackViewMode !== 'list');
+          viewMosaicBtn.setAttribute('aria-pressed', String(trackViewMode !== 'list'));
+        }
+        if (viewListBtn) {
+          viewListBtn.classList.toggle('active', trackViewMode === 'list');
+          viewListBtn.setAttribute('aria-pressed', String(trackViewMode === 'list'));
+        }
+      };
+      if (viewMosaicBtn) viewMosaicBtn.onclick = () => setTrackViewMode('mosaic');
+      if (viewListBtn) viewListBtn.onclick = () => setTrackViewMode('list');
       if (collapseAllBtn) {
         collapseAllBtn.onclick = () => {
-          const folderKeys = Array.from(new Set(tracks.map((t) => t.folder || '📁 Sin carpeta')));
+          const folderKeys = Array.from(new Set(tracks.map((t) => t.folder || 'Sin carpeta')));
           if (folderKeys.length === 0) return;
           const allCollapsed = folderKeys.every((k) => collapsedFolders.has(k));
           if (allCollapsed) {
             collapsedFolders.clear();
-            collapseAllBtn.textContent = '📂 Contraer todas';
+            collapseAllBtn.textContent = 'Contraer todas';
           } else {
             folderKeys.forEach((k) => collapsedFolders.add(k));
-            collapseAllBtn.textContent = '📂 Expandir todas';
+            collapseAllBtn.textContent = 'Expandir todas';
           }
           renderTrackList();
         };
@@ -3133,7 +4421,7 @@
         isShuffle = !isShuffle;
         if (isShuffle) buildShuffleOrder();
         e.currentTarget.classList.toggle('active', isShuffle);
-        showToast(isShuffle ? '🔀 Aleatorio activado en local' : 'Aleatorio desactivado en local');
+        showToast(isShuffle ? 'Aleatorio activado en local' : 'Aleatorio desactivado en local');
       };
 
       overlay.querySelector('#amphion-lp-repeat').onclick = (e) => {
@@ -3146,7 +4434,7 @@
         } else {
           e.currentTarget.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>`;
         }
-        showToast(`🔁 Repetición: ${labels[repeatMode]}`);
+        showToast(`Repetición: ${labels[repeatMode]}`);
       };
 
       overlay.querySelector('#amphion-lp-progress-bar').onclick = (e) => {
@@ -3167,21 +4455,22 @@
         getAudio().volume = val;
         if (waGain) waGain.gain.value = val;
         const vol = overlay.querySelector('#amphion-lp-vol-icon');
-        if (vol) vol.textContent = val === 0 ? '🔇' : val < 0.4 ? '🔉' : '🔊';
+        if (vol) vol.innerHTML = getVolumeIconHtml(val);
       };
       overlay.querySelector('#amphion-lp-vol-icon').onclick = () => {
         const a = getAudio();
         const inp = overlay.querySelector('#amphion-lp-volume');
+        const volEl = overlay.querySelector('#amphion-lp-vol-icon');
         if (a.volume > 0) {
           a.volume = 0;
           if (waGain) waGain.gain.value = 0;
           inp.value = 0;
-          overlay.querySelector('#amphion-lp-vol-icon').textContent = '🔇';
+          if (volEl) volEl.innerHTML = LP_ICONS.volMute;
         } else {
           a.volume = 0.85;
           if (waGain) waGain.gain.value = 0.85;
           inp.value = 0.85;
-          overlay.querySelector('#amphion-lp-vol-icon').textContent = '🔊';
+          if (volEl) volEl.innerHTML = LP_ICONS.volHigh;
         }
       };
 
@@ -3264,7 +4553,7 @@
           }
         }
       });
-      const activeFolderKey = currentIdx >= 0 && tracks[currentIdx] ? (tracks[currentIdx].folder || '📁 Sin carpeta') : '';
+      const activeFolderKey = currentIdx >= 0 && tracks[currentIdx] ? (tracks[currentIdx].folder || 'Sin carpeta') : '';
       container.querySelectorAll('.amphion-lp-folder-header').forEach((hdr) => {
         hdr.classList.toggle('active-folder', hdr.dataset.folder === activeFolderKey);
       });
@@ -3279,29 +4568,98 @@
         return;
       }
       bar.style.display = 'flex';
+      bar.classList.toggle('list-view', folderViewMode === 'list');
       bar.innerHTML = '';
 
-      const allChip = document.createElement('button');
-      allChip.className = `amphion-lp-folder-chip${selectedFolder === '' ? ' selected' : ''}`;
-      allChip.textContent = `Todas (${tracks.length})`;
-      allChip.onclick = () => {
-        selectedFolder = '';
-        renderTrackList();
+      const choices = document.createElement('div');
+      choices.id = 'amphion-lp-folder-choices';
+      choices.setAttribute('role', 'group');
+      choices.setAttribute('aria-label', 'Filtrar canciones por carpeta');
+
+      const createFolderCard = (label, count, isSelected, icon, title, onClick) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `amphion-lp-folder-chip${isSelected ? ' selected' : ''}`;
+        card.title = title;
+        card.setAttribute('aria-pressed', String(isSelected));
+
+        const iconEl = document.createElement('span');
+        iconEl.className = 'amphion-lp-folder-icon';
+        iconEl.setAttribute('aria-hidden', 'true');
+        iconEl.innerHTML = icon;
+
+        const labelEl = document.createElement('span');
+        labelEl.className = 'amphion-lp-folder-label';
+        labelEl.textContent = label;
+
+        const countEl = document.createElement('span');
+        countEl.className = 'amphion-lp-folder-count';
+        countEl.textContent = String(count);
+
+        card.append(iconEl, labelEl, countEl);
+        card.onclick = onClick;
+        return card;
       };
-      bar.appendChild(allChip);
+
+      choices.appendChild(createFolderCard(
+        'Todas las canciones',
+        tracks.length,
+        selectedFolder === '',
+        LP_ICONS.music,
+        'Mostrar canciones de todas las carpetas',
+        () => {
+          selectedFolder = '';
+          renderTrackList();
+        }
+      ));
 
       folderCounts.forEach((cnt, folderKey) => {
-        const chip = document.createElement('button');
-        chip.className = `amphion-lp-folder-chip${selectedFolder === folderKey ? ' selected' : ''}`;
-        chip.textContent = `📁 ${shortFolderLabel(folderKey)} (${cnt})`;
-        chip.title = folderKey;
-        chip.onclick = () => {
-          selectedFolder = selectedFolder === folderKey ? '' : folderKey;
-          collapsedFolders.delete(folderKey);
-          renderTrackList();
-        };
-        bar.appendChild(chip);
+        choices.appendChild(createFolderCard(
+          shortFolderLabel(folderKey),
+          cnt,
+          selectedFolder === folderKey,
+          LP_ICONS.folder,
+          `${folderKey} · ${cnt} canciones`,
+          () => {
+            selectedFolder = selectedFolder === folderKey ? '' : folderKey;
+            collapsedFolders.delete(folderKey);
+            renderTrackList();
+          }
+        ));
       });
+
+      const modes = document.createElement('div');
+      modes.id = 'amphion-lp-folder-modes';
+      modes.setAttribute('role', 'group');
+      modes.setAttribute('aria-label', 'Diseño de carpetas');
+
+      const createModeButton = (mode, icon, label) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = `amphion-lp-folder-mode${folderViewMode === mode ? ' active' : ''}`;
+        button.innerHTML = icon;
+        button.title = label;
+        button.setAttribute('aria-label', label);
+        button.setAttribute('aria-pressed', String(folderViewMode === mode));
+        button.onclick = () => {
+          if (folderViewMode === mode) return;
+          folderViewMode = mode;
+          bar.classList.toggle('list-view', folderViewMode === 'list');
+          modes.querySelectorAll('.amphion-lp-folder-mode').forEach((item) => {
+            const selected = item.dataset.mode === folderViewMode;
+            item.classList.toggle('active', selected);
+            item.setAttribute('aria-pressed', String(selected));
+          });
+        };
+        button.dataset.mode = mode;
+        return button;
+      };
+
+      modes.append(
+        createModeButton('grid', LP_ICONS.grid, 'Mostrar carpetas en mosaico'),
+        createModeButton('list', LP_ICONS.list, 'Mostrar carpetas en lista vertical')
+      );
+      bar.append(choices, modes);
     };
 
     const renderTrackList = () => {
@@ -3310,7 +4668,7 @@
 
       const folderCounts = new Map();
       tracks.forEach((t) => {
-        const fk = t.folder || '📁 Sin carpeta';
+        const fk = t.folder || 'Sin carpeta';
         folderCounts.set(fk, (folderCounts.get(fk) || 0) + 1);
       });
       renderFolderBar(folderCounts);
@@ -3318,7 +4676,7 @@
       const allVisible = tracks
         .map((t, originalIdx) => ({ ...t, originalIdx }))
         .filter((t) => {
-          if (selectedFolder && (t.folder || '📁 Sin carpeta') !== selectedFolder) return false;
+          if (selectedFolder && (t.folder || 'Sin carpeta') !== selectedFolder) return false;
           if (!searchFilter) return true;
           return (
             t.name.toLowerCase().includes(searchFilter) ||
@@ -3346,9 +4704,12 @@
       const fragment = document.createDocumentFragment();
 
       if (searchFilter) {
+        const searchGroup = document.createElement('div');
+        searchGroup.className = 'amphion-lp-folder-group';
         allVisible.forEach((t, pos) => {
-          fragment.appendChild(buildTrackRow(t, t.originalIdx, pos + 1));
+          searchGroup.appendChild(buildTrackRow(t, t.originalIdx, pos + 1));
         });
+        fragment.appendChild(searchGroup);
         container.appendChild(fragment);
         return;
       }
@@ -3356,12 +4717,12 @@
       // Agrupar por carpeta
       const folderMap = new Map();
       allVisible.forEach((t) => {
-        const folderKey = t.folder || '📁 Sin carpeta';
+        const folderKey = t.folder || 'Sin carpeta';
         if (!folderMap.has(folderKey)) folderMap.set(folderKey, []);
         folderMap.get(folderKey).push(t);
       });
 
-      const activeFolderKey = currentIdx >= 0 && tracks[currentIdx] ? (tracks[currentIdx].folder || '📁 Sin carpeta') : '';
+      const activeFolderKey = currentIdx >= 0 && tracks[currentIdx] ? (tracks[currentIdx].folder || 'Sin carpeta') : '';
 
       folderMap.forEach((items, folderKey) => {
         const isCollapsed = !selectedFolder && collapsedFolders.has(folderKey);
@@ -3370,12 +4731,12 @@
         header.dataset.folder = folderKey;
         const shortFolder = shortFolderLabel(folderKey);
         header.innerHTML = `
-          <span class="amphion-lp-folder-chevron">${isCollapsed ? '▶' : '▼'}</span>
+          <span class="amphion-lp-folder-chevron">${isCollapsed ? LP_ICONS.chevronRight : LP_ICONS.chevronDown}</span>
           <svg viewBox="0 0 24 24" width="15" height="15" fill="${folderKey === activeFolderKey ? '#1ed760' : '#a7a7a7'}" style="flex-shrink:0">
             <path d="M20 6h-8l-2-2H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V8a2 2 0 00-2-2z"/>
           </svg>
           <span class="amphion-lp-folder-name" title="${esc(folderKey)}">${esc(shortFolder)}</span>
-          <button class="amphion-lp-folder-play" title="Reproducir esta carpeta">▶ Reproducir</button>
+          <button class="amphion-lp-folder-play" title="Reproducir esta carpeta">${LP_ICONS.playSmall} Reproducir</button>
           <span class="amphion-lp-folder-count">${items.length}</span>
         `;
         header.querySelector('.amphion-lp-folder-play').onclick = (e) => {
@@ -3418,18 +4779,27 @@
         ? `<div class="amphion-eq"><span></span><span></span><span></span></div>`
         : `${rowNum}`;
 
+      const durText = isFinite(t.duration) ? fmtTime(t.duration) : '—';
       row.innerHTML = `
         <div class="amphion-lp-track-art" style="--cover-hue:${coverHueFor(t)}">
           <div class="amphion-lp-track-art-placeholder">${esc(initials)}</div>
           <img class="amphion-lp-track-cover" alt="Carátula de ${esc(t.name)}" loading="lazy" decoding="async">
           <div class="amphion-lp-track-num${isActive && isPlaying ? ' playing' : ''}">${numContent}</div>
-          <button class="amphion-lp-track-remove" data-idx="${originalIdx}" title="Quitar de la lista" aria-label="Quitar ${esc(t.name)}">✕</button>
+          <div class="amphion-lp-card-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M8 5.14v13.72a1 1 0 0 0 1.54.84l10.3-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14z"/>
+            </svg>
+          </div>
+          <button class="amphion-lp-track-remove" data-idx="${originalIdx}" title="Quitar de la lista" aria-label="Quitar ${esc(t.name)}">${LP_ICONS.close}</button>
         </div>
         <div class="amphion-lp-track-info">
           <div class="amphion-lp-track-name">${esc(t.name)}</div>
-          <div class="amphion-lp-track-meta">${esc(t.artist || 'Música local')}</div>
+          <div class="amphion-lp-track-footer">
+            <div class="amphion-lp-track-meta">${esc(t.artist || 'Música local')}</div>
+            <span class="amphion-lp-track-dur" data-dur-idx="${originalIdx}">${durText}</span>
+          </div>
         </div>
-        <div class="amphion-lp-track-dur" data-dur-idx="${originalIdx}">${isFinite(t.duration) ? fmtTime(t.duration) : '—'}</div>
+        <div class="amphion-lp-track-dur" data-dur-idx="${originalIdx}">${durText}</div>
       `;
 
       const artTile = row.querySelector('.amphion-lp-track-art');
@@ -3463,7 +4833,9 @@
       const badge = document.getElementById('amphion-lp-folder-badge');
       const cover = document.getElementById('amphion-lp-cover');
       const coverImage = document.getElementById('amphion-lp-cover-image');
+      const overlay = document.getElementById('amphion-local-player');
       const hasCover = !!(t && t.coverUrl);
+      if (overlay && t) overlay.style.setProperty('--lp-hue', coverHueFor(t));
       if (cover && t) cover.style.setProperty('--cover-hue', coverHueFor(t));
       if (cover) cover.classList.toggle('has-art', hasCover);
       if (coverImage) {
@@ -3479,8 +4851,8 @@
       if (sub) sub.textContent = t ? (t.artist || 'Música local') : 'Selecciona o arrastra una pista';
       if (badge) {
         if (t && t.folder) {
-          badge.style.display = 'inline-block';
-          badge.textContent = `📁 ${shortFolderLabel(t.folder)}`;
+          badge.style.display = 'inline-flex';
+          badge.innerHTML = `${LP_ICONS.folder}<span>${esc(shortFolderLabel(t.folder))}</span>`;
         } else {
           badge.style.display = 'none';
         }
@@ -3507,7 +4879,7 @@
       const miniBtn = document.getElementById('amphion-lp-mini-play');
       if (miniBtn) {
         miniBtn.classList.toggle('is-playing', isPlaying);
-        miniBtn.textContent = isPlaying ? '⏸' : '▶';
+        miniBtn.innerHTML = isPlaying ? LP_ICONS.pause : LP_ICONS.play;
       }
 
       syncTrackStateUI();
@@ -3545,7 +4917,21 @@
       renderTrackList();
       updateTrackUI();
       updatePlayUI();
+
+      // Al abrir, refrescar en silencio la carpeta recordada: las canciones
+      // nuevas aparecen solas sin volver a elegir directorio.
+      if (!lastLibraryScanAt || Date.now() - lastLibraryScanAt > 60000) {
+        scanSavedLibrary({ announce: false }).catch(() => {});
+      }
     };
+
+    // Al volver a la ventana (por ejemplo tras descargar música), reescanear
+    // como máximo una vez por minuto para incorporar lo nuevo.
+    window.addEventListener('focus', () => {
+      if (isPlaying) return;
+      if (Date.now() - lastLibraryScanAt < 60000) return;
+      scanSavedLibrary({ announce: false }).catch(() => {});
+    });
 
     const close = () => {
       const overlay = document.getElementById('amphion-local-player');
@@ -3577,11 +4963,11 @@
         <div class="mini-title">Sin reproducción local</div>
         <div class="mini-sub">Amphion Local Player</div>
         <div id="amphion-lp-mini-controls">
-          <button class="amphion-lp-mini-btn" id="amphion-lp-mini-prev" title="Pista anterior">⏮</button>
-          <button class="amphion-lp-mini-btn" id="amphion-lp-mini-play" title="Play/Pause">▶</button>
-          <button class="amphion-lp-mini-btn" id="amphion-lp-mini-next" title="Pista siguiente">⏭</button>
+          <button class="amphion-lp-mini-btn" id="amphion-lp-mini-prev" title="Pista anterior">${LP_ICONS.prev}</button>
+          <button class="amphion-lp-mini-btn" id="amphion-lp-mini-play" title="Play/Pause">${LP_ICONS.play}</button>
+          <button class="amphion-lp-mini-btn" id="amphion-lp-mini-next" title="Pista siguiente">${LP_ICONS.next}</button>
           <div id="amphion-lp-mini-progress"><div id="amphion-lp-mini-fill"></div></div>
-          <button class="amphion-lp-mini-btn" id="amphion-lp-mini-open" title="Abrir reproductor local">⬆</button>
+          <button class="amphion-lp-mini-btn" id="amphion-lp-mini-open" title="Abrir reproductor local">${LP_ICONS.open}</button>
         </div>
       `;
       document.body.appendChild(mini);
@@ -3612,6 +4998,9 @@
       addFiles,
       scanFolder: openFolderPicker,
       reloadLocalLibrary,
+      restoreLibrary: scanSavedLibrary,
+      autoRestore: autoRestoreLibrary,
+      pauseSpotify: pauseSpotifyPlayback,
       searchTracks: filterTracks,
       play,
       pause,
@@ -4342,6 +5731,9 @@
   } catch (e) {}
   setInterval(runDomLoop, 1500);
 
+  // Restaura la carpeta de música recordada sin que el usuario la elija otra vez.
+  setTimeout(() => LocalPlayer.autoRestore(), 1500);
+
   // Atajo de teclado global Alt+D → abrir panel SpotDown (Zeus Blindspot #4)
   document.addEventListener('keydown', (e) => {
     if (e.altKey && e.key === 'd' && !e.target.matches('input, textarea, [contenteditable]')) {
@@ -4378,6 +5770,8 @@
       addFiles: LocalPlayer.addFiles,
       scanFolder: LocalPlayer.scanFolder,
       reload: LocalPlayer.reloadLocalLibrary,
+      restore: LocalPlayer.restoreLibrary,
+      autoRestore: LocalPlayer.autoRestore,
       search: LocalPlayer.searchTracks
     },
     spotDown: {
@@ -4406,8 +5800,11 @@
       if (s && s.player) await s.player.resume();
     },
     pause: async () => {
+      LocalPlayer.pauseSpotify();
       const s = getServices();
-      if (s && s.player) await s.player.pause();
+      if (s && s.player) {
+        try { await s.player.pause(); } catch (e) {}
+      }
     },
     next: async () => {
       const s = getServices();

@@ -57,8 +57,10 @@ impl ChromeProcess {
         } else {
             // Abrir directamente Spotify Web Player en modo App Window nativa
             cmd.arg("--app=https://open.spotify.com");
-            cmd.arg("--class=mintplayer");
-            cmd.arg("--name=mintplayer");
+            // Debe coincidir con StartupWMClass=amphion en amphion.desktop;
+            // Plank/Cinnamon usan esta identidad para asociar la ventana al icono.
+            cmd.arg("--class=amphion");
+            cmd.arg("--name=Amphion");
         }
 
         let child = cmd.spawn().context("Error al iniciar Google Chrome")?;

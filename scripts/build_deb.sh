@@ -27,16 +27,20 @@ cp assets/amphion.desktop "$BUILD/usr/share/applications/amphion.desktop"
 cp assets/amphion.desktop "$BUILD/usr/share/applications/mintplayer.desktop"
 chmod 644 "$BUILD/usr/share/applications/"*.desktop
 
-cp assets/spotify-original.svg "$BUILD/usr/share/icons/hicolor/scalable/apps/amphion.svg"
+cp assets/amphion-icon.svg "$BUILD/usr/share/icons/hicolor/scalable/apps/amphion.svg"
 cp assets/spotify-original.svg "$BUILD/usr/share/icons/hicolor/scalable/apps/mintplayer.svg"
 cp assets/spotify-original.svg "$BUILD/usr/share/icons/hicolor/scalable/apps/spotify.svg"
 chmod 644 "$BUILD/usr/share/icons/hicolor/scalable/apps/"*.svg
 
+if command -v convert >/dev/null 2>&1; then
+  convert -background none assets/amphion-icon.svg -resize 512x512 "$BUILD/usr/share/icons/hicolor/512x512/apps/amphion.png"
+  chmod 644 "$BUILD/usr/share/icons/hicolor/512x512/apps/amphion.png"
+fi
+
 if [ -f assets/spotify-original-512.png ]; then
-  cp assets/spotify-original-512.png "$BUILD/usr/share/icons/hicolor/512x512/apps/amphion.png"
   cp assets/spotify-original-512.png "$BUILD/usr/share/icons/hicolor/512x512/apps/mintplayer.png"
   cp assets/spotify-original-512.png "$BUILD/usr/share/icons/hicolor/512x512/apps/spotify.png"
-  chmod 644 "$BUILD/usr/share/icons/hicolor/512x512/apps/"*.png
+  chmod 644 "$BUILD/usr/share/icons/hicolor/512x512/apps/mintplayer.png" "$BUILD/usr/share/icons/hicolor/512x512/apps/spotify.png"
 fi
 
 cat > "$BUILD/DEBIAN/control" <<CTL

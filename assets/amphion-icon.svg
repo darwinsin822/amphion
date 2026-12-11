@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1e1e24"/>
+      <stop offset="1" stop-color="#0d0d10"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="168" y1="296" x2="344" y2="296" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff5e73"/>
+      <stop offset="1" stop-color="#fa2d48"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect x="2" y="2" width="508" height="508" rx="114" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="4"/>
+  <!-- Minimalist Amphion monogram: geometric 'A' + resonant lyre chord -->
+  <path d="M138 380L256 120l118 260" fill="none" stroke="#f5f5f7" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M174 304c48-34 116-34 164 0" fill="none" stroke="url(#accent)" stroke-width="30" stroke-linecap="round"/>
+  <line x1="256" y1="216" x2="256" y2="338" stroke="#f5f5f7" stroke-opacity="0.88" stroke-width="22" stroke-linecap="round"/>
+</svg>
