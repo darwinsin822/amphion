@@ -146,9 +146,14 @@ impl CdpSession {
             map.insert(id, tx);
         }
 
-        {
+        let send_res = {
             let mut ws = self.tx_ws.lock().await;
-            ws.send(Message::Text(req.to_string())).await?;
+            ws.send(Message::Text(req.to_string())).await
+        };
+        if let Err(e) = send_res {
+            let mut map = self.pending.lock().await;
+            map.remove(&id);
+            return Err(e.into());
         }
 
         let resp = rx.await.context("Canal de respuesta CDP cerrado")?;

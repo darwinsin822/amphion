@@ -1,7 +1,6 @@
 //! Contrato de la capa Amphion inyectada en el Web Player de Spotify.
 
 const BRIDGE: &str = include_str!("../src/bridge.js");
-const LOCAL_ARTWORK: &str = include_str!("../src/local_artwork.js");
 
 #[test]
 fn capa_amphion_sin_servidor_local() {
@@ -142,146 +141,37 @@ fn spotdown_zeus_v2_context_menu() {
     assert!(BRIDGE.contains("contextmenu"));
 }
 
-// ============================================================
-// REPRODUCTOR DE MÚSICA DESCARGADA / LOCAL (Estética Spotify)
-// ============================================================
 #[test]
-fn reproductor_local_presente() {
-    assert!(BRIDGE.contains("LocalPlayer"));
-    assert!(BRIDGE.contains("amphion-local-player"));
-    assert!(BRIDGE.contains("amphion-local-btn"));
-    assert!(BRIDGE.contains("amphion-lp-dropzone"));
-    assert!(BRIDGE.contains("amphion-lp-tracklist"));
-    assert!(BRIDGE.contains("amphion-lp-mini"));
-    assert!(BRIDGE.contains("Música Local"));
-}
-
-#[test]
-fn reproductor_local_controles_completos() {
-    assert!(BRIDGE.contains("amphion-lp-playpause"));
-    assert!(BRIDGE.contains("amphion-lp-prev"));
-    assert!(BRIDGE.contains("amphion-lp-next"));
-    assert!(BRIDGE.contains("amphion-lp-shuffle"));
-    assert!(BRIDGE.contains("amphion-lp-repeat"));
-    assert!(BRIDGE.contains("amphion-lp-volume"));
-    assert!(BRIDGE.contains("amphion-lp-progress-bar"));
-    assert!(BRIDGE.contains("localPlayer"));
-}
-
-#[test]
-fn identidad_de_ventana_y_arranque_local_sin_espera() {
+fn identidad_de_ventana_y_arranque_streaming() {
     let cdp = include_str!("../src/cdp.rs");
     let desktop = include_str!("../assets/amphion.desktop");
     let build = include_str!("../scripts/build_deb.sh");
     assert!(cdp.contains("--class=amphion"));
     assert!(desktop.contains("StartupWMClass=amphion"));
     assert!(build.contains("assets/amphion-icon.svg"));
-    assert!(!BRIDGE.contains("waitForPlayable(a"));
-    assert!(BRIDGE.contains("await a.play()"));
-    assert!(BRIDGE.contains("startSpotifyGuard();"));
+    assert!(BRIDGE.contains("startAdGuard();"));
+    assert!(BRIDGE.contains("startPremiumPromoBlocker();"));
 }
 
 #[test]
-fn reproductor_local_estetica_apple_music_dark() {
-    // Tema Apple Music oscuro, foco en contenido y acento coral.
-    assert!(BRIDGE.contains("APPLE MUSIC DARK"));
-    assert!(BRIDGE.contains("--lp-accent: #fa2d48"));
-    assert!(BRIDGE.contains("grid-template-columns:46px minmax(0,1fr) auto"));
-    assert!(BRIDGE.contains(".amphion-lp-track.amphion-lp-active .amphion-lp-track-name { color:#ff6175; }"));
-    assert!(BRIDGE.contains("Música local"));
-    assert!(!BRIDGE.contains("Reproductor de Música Descargada · Local"));
-}
-
-#[test]
-fn reproductor_local_no_solapa_el_streaming() {
-    // La exclusividad cubre servicio React, botón nativo y elemento <audio>.
-    assert!(BRIDGE.contains("pauseSpotifyPlayback"));
-    assert!(BRIDGE.contains("control-button-playpause"));
-    assert!(BRIDGE.contains("spotifyGuardTimer"));
-    assert!(BRIDGE.contains("startSpotifyGuard"));
-    assert!(BRIDGE.contains("stopSpotifyGuard"));
-    // Si el usuario inicia Spotify, se pausa el reproductor local.
-    assert!(BRIDGE.contains("pauseLocalIfSpotifyStarts"));
-}
-
-#[test]
-fn biblioteca_local_persistente_al_arrancar() {
-    // La carpeta se guarda y se restaura sola al abrir Amphion.
-    assert!(BRIDGE.contains("amphion_music_db"));
-    assert!(BRIDGE.contains("saveDirHandle"));
-    assert!(BRIDGE.contains("getSavedDirHandle"));
-    assert!(BRIDGE.contains("autoRestoreLibrary"));
-    assert!(BRIDGE.contains("scanSavedLibrary"));
-    assert!(BRIDGE.contains("requestPermission"));
-    assert!(BRIDGE.contains("setTimeout(() => LocalPlayer.autoRestore(), 1500)"));
-    assert!(BRIDGE.contains("addFiles(files, handle.name, { silent: true })"));
-    // Detecta descargas nuevas al enfocar la ventana o abrir el reproductor.
-    assert!(BRIDGE.contains("window.addEventListener('focus'"));
-}
-
-#[test]
-fn reproductor_local_atajo_teclado() {
-    assert!(BRIDGE.contains("e.altKey"));
-    assert!(BRIDGE.contains("e.key === 'l' || e.key === 'L'"));
-}
-
-#[test]
-fn reproductor_local_deteccion_carpetas() {
-    assert!(BRIDGE.contains("amphion-lp-folder-btn"));
-    assert!(BRIDGE.contains("amphion-lp-folder-input"));
-    assert!(BRIDGE.contains("webkitdirectory"));
-    assert!(BRIDGE.contains("scanDirectory"));
-    assert!(BRIDGE.contains("showDirectoryPicker"));
-}
-
-#[test]
-fn reproductor_local_recargar_canciones() {
-    assert!(BRIDGE.contains("amphion-lp-reload-btn"));
-    assert!(BRIDGE.contains("reloadLocalLibrary"));
-    assert!(BRIDGE.contains("Recargar canciones"));
-}
-
-#[test]
-fn reproductor_local_buscador_filtro() {
-    assert!(BRIDGE.contains("amphion-lp-search"));
-    assert!(BRIDGE.contains("filterTracks"));
-    assert!(BRIDGE.contains("amphion-lp-folder-header"));
-}
-
-#[test]
-fn reproductor_local_vista_carpetas() {
-    assert!(BRIDGE.contains("amphion-lp-folder-header"));
-    assert!(BRIDGE.contains("amphion-lp-folder-group"));
-    assert!(BRIDGE.contains("collapsedFolders"));
-    assert!(BRIDGE.contains("buildTrackRow"));
-    assert!(BRIDGE.contains("amphion-lp-folder-bar"));
-    assert!(BRIDGE.contains("amphion-lp-collapse-all"));
-    assert!(BRIDGE.contains("amphion-lp-folder-choices"));
-    assert!(BRIDGE.contains("Mostrar carpetas en mosaico"));
-    assert!(BRIDGE.contains("Mostrar carpetas en lista vertical"));
-    assert!(BRIDGE.contains("aria-pressed"));
-}
-
-#[test]
-fn reproductor_local_audio_funcional() {
-    // a.load() es obligatorio para que el audio element cargue cada blob URL
-    assert!(BRIDGE.contains("a.load()"));
-    assert!(BRIDGE.contains("a.src = url"));
-    assert!(BRIDGE.contains("playViaWebAudio"));
-    assert!(BRIDGE.contains("syncTrackStateUI"));
-    // No se debe vaciar el src antes de asignar: genera abortos y errores falsos.
-    assert!(!BRIDGE.contains("a.removeAttribute('src')"));
-}
-
-#[test]
-fn reproductor_local_arranca_al_primer_click() {
-    assert!(BRIDGE.contains("startMediaPlayback"));
-    assert!(BRIDGE.contains("await a.play()"));
-    assert!(!BRIDGE.contains("waitForPlayable"));
-    assert!(BRIDGE.contains("err.name === 'AbortError' && attempt < 2"));
-    // La reproducción no puede depender de un play() único y frágil.
-    assert!(!BRIDGE.contains("const playPromise = a.play();"));
-    assert!(BRIDGE.contains("if (!a.error || currentIdx < 0"));
+fn reproductor_local_eliminado_y_streaming_conservado() {
+    for removed in [
+        "LocalPlayer",
+        "localPlayer",
+        "amphion-local-player",
+        "amphion-local-btn",
+        "amphion-lp-mini",
+        "showDirectoryPicker",
+        "amphion_music_db",
+        "Alt+L",
+        "AmphionLocalArtwork",
+    ] {
+        assert!(!BRIDGE.contains(removed), "quedó una referencia local: {removed}");
+    }
+    assert!(BRIDGE.contains("mode: \"streaming_pure\""));
+    assert!(BRIDGE.contains("s.player.resume()"));
+    assert!(BRIDGE.contains("s.player.pause()"));
+    assert!(BRIDGE.contains("s.player.skipToNext()"));
 }
 
 #[test]
@@ -296,13 +186,6 @@ fn spotdown_abre_una_sola_pestana() {
 }
 
 #[test]
-fn boton_reproductor_moderno() {
-    assert!(BRIDGE.contains("amphion-lp-icon-play"));
-    assert!(BRIDGE.contains("amphion-lp-icon-pause"));
-    assert!(BRIDGE.contains("classList.toggle('is-playing', isPlaying)"));
-}
-
-#[test]
 fn bloquea_promociones_premium_del_web_player() {
     assert!(BRIDGE.contains("PREMIUM_PROMO_SELECTORS"));
     assert!(BRIDGE.contains("[data-amphion-premium-blocked]"));
@@ -310,53 +193,40 @@ fn bloquea_promociones_premium_del_web_player() {
     assert!(BRIDGE.contains("startPremiumPromoBlocker"));
     assert!(BRIDGE.contains("MutationObserver"));
     assert!(BRIDGE.contains("premiumGuard"));
-    // Nunca debe ocultar el reproductor local, la lista ni la cabecera del álbum.
-    assert!(BRIDGE.contains("#amphion-local-player, #amphion-modal-backdrop"));
+    // Nunca debe ocultar el modal de ajustes, la lista ni la cabecera del álbum.
+    assert!(BRIDGE.contains("#amphion-modal-backdrop"));
     assert!(BRIDGE.contains("[data-testid=\"tracklist-row\"]"));
     assert!(BRIDGE.contains("[data-testid=\"entityTitle\"]"));
 }
 
 #[test]
-fn reproductor_local_shuffle_respeta_repeticion_desactivada() {
-    assert!(BRIDGE.contains("nextPos >= shuffleOrder.length && repeatMode !== 1"));
+fn bloquea_modal_quicksilver_y_libera_el_foco() {
+    assert!(BRIDGE.contains("PREMIUM_PROMO_IFRAME_SELECTOR"));
+    assert!(BRIDGE.contains("[data-testid=\"inAppMessageIframe\"]"));
+    assert!(BRIDGE.contains("[data-testid=\"inAppMessageContainer\"]"));
+    assert!(BRIDGE.contains("blockPremiumInAppMessage"));
+    assert!(BRIDGE.contains("blockPremiumPromoIframes"));
+    assert!(BRIDGE.contains("releaseBlockedModalLock"));
+    assert!(BRIDGE.contains(".ReactModal__Overlay"));
+    assert!(BRIDGE.contains("ReactModal__Body--open"));
+    // El texto del cartel vive dentro del iframe srcdoc, no en el DOM raíz.
+    assert!(BRIDGE.contains("srcdoc"));
+    assert!(BRIDGE.contains("contentDocument"));
 }
 
 #[test]
-fn reproductor_local_inserta_listas_en_lote() {
-    assert!(BRIDGE.contains("document.createDocumentFragment()"));
-    assert!(BRIDGE.contains("container.appendChild(fragment)"));
+fn observer_premium_cubre_portales_fuera_de_main() {
+    assert!(BRIDGE.contains("observer.observe(document.documentElement || document.body"));
+    assert!(BRIDGE.contains("attributeFilter: ['srcdoc', 'src']"));
+    // Los modales de Spotify se montan en portales fuera de #main.
+    assert!(!BRIDGE.contains("main.contains(el)"));
+    assert!(!BRIDGE.contains("const target = document.querySelector('#main') || document.body;"));
 }
 
 #[test]
-fn caratulas_locales_detectan_formatos_embebidos_y_archivos_de_carpeta() {
-    for parser in [
-        "parseId3Artwork",
-        "parseFlacArtwork",
-        "parseMp4Artwork",
-        "parseOggArtwork",
-        "parseWmaArtwork",
-        "readEmbeddedArtwork",
-    ] {
-        assert!(LOCAL_ARTWORK.contains(parser), "falta el lector {parser}");
-    }
-    assert!(BRIDGE.contains("selectFolderCover"));
-    assert!(BRIDGE.contains("coverFile"));
-}
-
-#[test]
-fn caratulas_locales_se_muestran_en_portada_y_biblioteca() {
-    assert!(BRIDGE.contains("amphion-lp-cover-image"));
-    assert!(BRIDGE.contains("amphion-lp-track-cover"));
-    assert!(BRIDGE.contains("amphion-lp-track-art"));
-    assert!(BRIDGE.contains("startArtworkProbe"));
-}
-
-#[test]
-fn reproductor_local_limpia_dominios() {
-    // cleanName quita marcas de agua (spotdown.org, etc.) en cualquier posicion del nombre
-    assert!(BRIDGE.contains("WATERMARKS"), "debe definir regex WATERMARKS para limpiar dominios");
-    assert!(BRIDGE.contains("spotdown\\.org"), "WATERMARKS debe incluir spotdown.org");
-    assert!(BRIDGE.contains("soundloaders"), "WATERMARKS debe incluir soundloaders");
-    assert!(BRIDGE.contains(".replace(WATERMARKS"), "cleanName debe aplicar WATERMARKS");
-    assert!(BRIDGE.contains("[a-z0-9][a-z0-9-]*\\.[a-z]{2,4}"), "debe quitar dominio residual al final");
+fn cambiar_tema_no_muestra_toast() {
+    assert!(!BRIDGE.contains("Tema aplicado:"));
+    // El tema se sigue aplicando y persistiendo entre sesiones.
+    assert!(BRIDGE.contains("applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || 'classic', true)"));
+    assert!(BRIDGE.contains("THEME_STORAGE_KEY"));
 }

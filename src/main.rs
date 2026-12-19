@@ -6,7 +6,7 @@ use serde_json::json;
 use std::sync::Arc;
 use std::time::Duration;
 
-const BRIDGE_JS: &str = concat!(include_str!("local_artwork.js"), "\n", include_str!("bridge.js"));
+const BRIDGE_JS: &str = include_str!("bridge.js");
 
 /// Endpoints de publicidad que el Web Player no necesita para reproducir música.
 const AD_URL_PATTERNS: &[&str] = &[
@@ -46,7 +46,7 @@ async fn enable_adblock(session: &CdpSession) {
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    println!("🏛️ Amphion v{} — Temas, fondo personalizado, bloqueo de publicidad, SpotDown y Reproductor Local", env!("CARGO_PKG_VERSION"));
+    println!("🏛️ Amphion v{} — Temas, fondo personalizado, bloqueo de publicidad, SpotDown", env!("CARGO_PKG_VERSION"));
     println!("=====================================================================");
 
     let args: Vec<String> = std::env::args().collect();
